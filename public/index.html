@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b0d" />
+  <title>Genesis · 创世纪文明沙盘</title>
+  <meta name="description" content="Genesis 是一个由规则与在线学习共同驱动的可交互文明沙盘，观察交易、分工、组织与不平等的自然涌现。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="9" cy="15" r="1.2"/><circle cx="15" cy="15" r="1.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-4 2.4-6 5.5-6s5.5 2 5.5 6M16 5.5a3 3 0 0 1 0 5.8M17 14c2.5.5 4 2.5 4 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16zM5 20c2-5 5-8 10-11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M13 2c1 5-4 6-4 11a4 4 0 0 0 8 0c0-3-2-5-2-8-2 2-3 3-2 5-3-2-2-5 0-8z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3zM12 9v5M12 17.2v.3"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h12v15H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 8h6M9 12h6M9 16h3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="orbit orbit-a"></span>
+          <span class="orbit orbit-b"></span>
+          <span class="brand-core">G</span>
+        </div>
+        <div class="brand-copy">
+          <h1>GENESIS</h1>
+          <p>创世纪 <span>/</span> 文明演算沙盘</p>
+        </div>
+      </div>
+
+      <div class="clock-block">
+        <div class="live-indicator"><span class="live-dot"></span><span id="run-state">运行中</span></div>
+        <div class="day-readout">
+          <span class="day-label">CYCLE</span>
+          <strong id="day-number">0000</strong>
+          <span class="season" id="season-label">春 · 第 1 年</span>
+        </div>
+        <div class="climate-mini" id="climate-mini">
+          <span><svg class="icon tiny"><use href="#i-drop"/></svg><b id="rain-mini">66%</b></span>
+          <span><svg class="icon tiny"><use href="#i-sun"/></svg><b id="temp-mini">55%</b></span>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="时间控制">
+        <button class="play-btn" id="play-toggle" title="暂停 / 继续" aria-label="暂停">
+          <svg class="icon"><use href="#i-pause" id="play-icon-use"/></svg>
+        </button>
+        <div class="speed-switch" id="speed-switch">
+          <button data-speed="1" title="1 倍速">1×</button>
+          <button data-speed="2" class="active" title="2 倍速">2×</button>
+          <button data-speed="4" title="4 倍速">4×</button>
+          <button data-speed="8" title="8 倍速">8×</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="seed-box">
+          <span class="seed-label">SEED</span>
+          <input id="seed-input" value="genesis-04" spellcheck="false" aria-label="随机种子" />
+          <button class="icon-button" id="random-seed" title="随机种子" aria-label="随机种子">
+            <svg class="icon"><use href="#i-dice"/></svg>
+          </button>
+        </div>
+        <button class="text-button" id="reset-world" title="用当前种子重置世界">重置世界</button>
+        <button class="icon-button" id="export-data" title="导出实验 JSON" aria-label="导出实验">
+          <svg class="icon"><use href="#i-export"/></svg>
+        </button>
+        <button class="icon-button" id="open-model" title="模型说明" aria-label="模型说明">
+          <svg class="icon"><use href="#i-info"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-rail">
+        <section class="panel god-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">INTERVENTION</span>
+              <h2>上帝模式</h2>
+            </div>
+            <span class="authority-tag">GOD</span>
+          </div>
+
+          <div class="slider-group">
+            <label class="slider-row">
+              <span class="slider-label"><svg class="icon tiny"><use href="#i-drop"/></svg>降雨</span>
+              <output id="rain-value">66%</output>
+              <input type="range" id="rain-slider" min="0" max="150" value="66" aria-label="降雨量" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-label"><svg class="icon tiny"><use href="#i-sun"/></svg>温度</span>
+              <output id="temp-value">55%</output>
+              <input type="range" id="temp-slider" min="0" max="100" value="55" aria-label="温度" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-label"><svg class="icon tiny"><use href="#i-leaf"/></svg>再生</span>
+              <output id="abundance-value">1.00×</output>
+              <input type="range" id="abundance-slider" min="30" max="200" value="100" aria-label="资源再生倍率" />
+            </label>
+          </div>
+
+          <div class="subsection-label"><span>资源注入</span><span class="micro">WORLD TOTAL</span></div>
+          <div class="inject-grid">
+            <button class="inject-button food" data-inject="food" data-amount="240"><span>食</span><b>+240</b></button>
+            <button class="inject-button wood" data-inject="wood" data-amount="180"><span>木</span><b>+180</b></button>
+            <button class="inject-button stone" data-inject="stone" data-amount="150"><span>石</span><b>+150</b></button>
+            <button class="inject-button ore" data-inject="ore" data-amount="80"><span>矿</span><b>+80</b></button>
+          </div>
+
+          <div class="subsection-label"><span>环境冲击</span><span class="micro">SHOCK</span></div>
+          <div class="shock-grid">
+            <button class="shock-button" data-shock="drought"><svg class="icon tiny"><use href="#i-sun"/></svg>旱季</button>
+            <button class="shock-button" data-shock="bloom"><svg class="icon tiny"><use href="#i-leaf"/></svg>丰饶</button>
+            <button class="shock-button danger" data-shock="storm"><svg class="icon tiny"><use href="#i-warning"/></svg>风暴</button>
+            <button class="shock-button danger" data-shock="plague"><svg class="icon tiny"><use href="#i-flame"/></svg>瘟疫</button>
+          </div>
+
+          <button class="migrant-button" id="spawn-agents">
+            <svg class="icon"><use href="#i-people"/></svg>
+            <span>引入 5 名新居民</span>
+            <em>+外部资本</em>
+          </button>
+
+          <div class="shock-readout" id="shock-readout">
+            <span class="status-pip"></span>
+            <span>生态处于常轨</span>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">CHRONICLE</span>
+              <h2>世界编年史</h2>
+            </div>
+            <span class="count-badge" id="event-count">0</span>
+          </div>
+          <div class="log-list" id="event-log" aria-live="polite"></div>
+          <p class="log-footnote">由世界状态与智能体行为生成 · 非预设剧情</p>
+        </section>
+      </aside>
+
+      <section class="center-stage">
+        <section class="panel map-panel">
+          <div class="panel-heading map-heading">
+            <div>
+              <span class="eyebrow">LIVE WORLD</span>
+              <h2>世界观测台 <span class="coordinate" id="map-coordinate">56 × 34</span></h2>
+            </div>
+            <div class="layer-tabs" id="layer-tabs">
+              <button data-layer="civilization" class="active">文明</button>
+              <button data-layer="resource">资源</button>
+              <button data-layer="wealth">财富</button>
+              <button data-layer="social">社会</button>
+            </div>
+          </div>
+          <div class="map-wrap" id="map-wrap">
+            <canvas id="world-canvas"></canvas>
+            <div class="map-tooltip" id="map-tooltip"></div>
+            <div class="map-hud top-left">
+              <div class="hud-label">ECOLOGY</div>
+              <div class="hud-value"><span id="productivity-value">100</span><small>%</small></div>
+              <div class="hud-bar"><span id="productivity-bar"></span></div>
+            </div>
+            <div class="map-hud top-right" id="weather-hud">
+              <div class="weather-name" id="weather-name">温带季风</div>
+              <div class="weather-meta" id="weather-meta">降雨 66 · 温度 55</div>
+            </div>
+            <div class="map-legend" id="map-legend"></div>
+            <div class="map-footer">
+              <span><i class="legend-dot agent"></i>智能体 <b id="legend-pop">100</b></span>
+              <span><i class="legend-dot trade"></i>近期成交 <b id="legend-trades">0</b></span>
+              <span><i class="legend-dot org"></i>组织 <b id="legend-orgs">0</b></span>
+            </div>
+            <div class="map-tip">点击光点查看智能体档案</div>
+          </div>
+        </section>
+
+        <section class="chart-strip">
+          <article class="chart-card panel">
+            <div class="chart-head">
+              <div><span class="eyebrow">DEMOGRAPHY</span><h3>人口演化</h3></div>
+              <span class="chart-current" id="pop-chart-current">100</span>
+            </div>
+            <canvas id="pop-chart" class="mini-chart"></canvas>
+          </article>
+          <article class="chart-card panel">
+            <div class="chart-head">
+              <div><span class="eyebrow">ECONOMY</span><h3>产出与交易</h3></div>
+              <span class="chart-current" id="gdp-chart-current">0</span>
+            </div>
+            <canvas id="gdp-chart" class="mini-chart"></canvas>
+          </article>
+          <article class="chart-card panel">
+            <div class="chart-head">
+              <div><span class="eyebrow">PRICE DISCOVERY</span><h3>市场价格</h3></div>
+              <span class="chart-current" id="price-chart-current">2.00</span>
+            </div>
+            <canvas id="price-chart" class="mini-chart"></canvas>
+          </article>
+        </section>
+      </section>
+
+      <aside class="right-rail">
+        <div class="kpi-grid">
+          <article class="kpi-card" data-tone="mint">
+            <div class="kpi-top"><span>人口</span><span class="kpi-delta" id="pop-delta">+0</span></div>
+            <div class="kpi-value" id="kpi-population">100</div>
+            <div class="kpi-sub" id="kpi-population-sub">100 成人 · 0 幼年</div>
+          </article>
+          <article class="kpi-card" data-tone="gold">
+            <div class="kpi-top"><span>日产出</span><span class="kpi-unit">GDP</span></div>
+            <div class="kpi-value" id="kpi-gdp">0</div>
+            <div class="kpi-sub" id="kpi-gdp-sub">人均 0.00</div>
+          </article>
+          <article class="kpi-card" data-tone="rose">
+            <div class="kpi-top"><span>基尼系数</span><span class="kpi-unit">GINI</span></div>
+            <div class="kpi-value" id="kpi-gini">0.08</div>
+            <div class="kpi-gini-track"><span id="gini-bar"></span></div>
+            <div class="kpi-sub" id="kpi-gini-sub">财富分布</div>
+          </article>
+          <article class="kpi-card" data-tone="blue">
+            <div class="kpi-top"><span>成交</span><span class="kpi-unit">TRADES</span></div>
+            <div class="kpi-value" id="kpi-trades">0</div>
+            <div class="kpi-sub" id="kpi-trades-sub">今日 · 0 价值</div>
+          </article>
+        </div>
+
+        <section class="panel wealth-panel">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">DISTRIBUTION</span><h2>财富光谱</h2></div>
+            <span class="panel-metric" id="median-wealth">中位 0</span>
+          </div>
+          <div class="wealth-histogram" id="wealth-histogram"></div>
+          <div class="wealth-axis"><span>0</span><span>20</span><span>40</span><span>80</span><span>160+</span></div>
+          <div class="share-row">
+            <div><span class="share-label">底层 50%</span><b id="bottom-share">44%</b></div>
+            <div class="share-track"><span id="bottom-share-bar"></span></div>
+            <div><span class="share-label">顶层 10%</span><b id="top-share">13%</b></div>
+            <div class="share-track"><span id="top-share-bar"></span></div>
+          </div>
+        </section>
+
+        <section class="panel society-panel">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">DIVISION OF LABOUR</span><h2>社会分工</h2></div>
+            <span class="panel-metric" id="specialization-value">0.00</span>
+          </div>
+          <div class="occupation-list" id="occupation-list"></div>
+          <div class="society-foot">
+            <span>组织覆盖 <b id="org-coverage">0%</b></span>
+            <span>平均健康 <b id="avg-health">88</b></span>
+          </div>
+        </section>
+
+        <section class="panel org-panel">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">EMERGENT SOCIETY</span><h2>自发组织</h2></div>
+            <span class="panel-metric" id="org-count">0</span>
+          </div>
+          <div class="org-list" id="org-list"></div>
+        </section>
+
+        <section class="panel market-panel">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">MARKET TAPE</span><h2>市场行情</h2></div>
+            <span class="panel-metric" id="money-supply">M0 0</span>
+          </div>
+          <div class="market-rows" id="market-rows"></div>
+        </section>
+
+      </aside>
+    </main>
+  </div>
+
+  <aside class="inspector" id="inspector" aria-hidden="true">
+    <div class="inspector-scroll" id="inspector-content"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="model-modal" aria-hidden="true">
+    <section class="model-modal" role="dialog" aria-modal="true" aria-labelledby="model-title">
+      <button class="modal-close" id="close-model" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      <span class="eyebrow">UNDER THE HOOD</span>
+      <h2 id="model-title">世界如何运作</h2>
+      <p class="modal-lead">Genesis 不播放固定剧情。世界只提供规则、资源与摩擦，社会结构则是智能体反复行动后的统计结果。</p>
+      <div class="driver-grid">
+        <article class="driver-card rule">
+          <div class="driver-head"><span class="driver-index">01</span><h3>规则驱动</h3><em>NOW</em></div>
+          <p>代谢、饥饿、局部搜索、移动、配方、交易撮合、繁殖条件、继承与组织契约。所有生存底线都由确定性规则构成。</p>
+        </article>
+        <article class="driver-card learning">
+          <div class="driver-head"><span class="driver-index">02</span><h3>学习驱动</h3><em>ONLINE</em></div>
+          <p>行动价值用 Rescorla–Wagner 误差修正，技能在劳作中增长，价格信念随实际成交更新。奖励是真实产出，不是预设。</p>
+        </article>
+        <article class="driver-card llm">
+          <div class="driver-head"><span class="driver-index">03</span><h3>大语言模型</h3><em>DISABLED</em></div>
+          <p>本世界核心不调用 LLM。叙事与决策均来自可审计的数值过程；“LLM 0%”是运行事实，而不是隐藏的提示词。</p>
+        </article>
+      </div>
+      <div class="model-equations">
+        <div><span>01</span><p><b>市场清算</b> 买方限价降序与卖方限价升序撮合，成交价取双方限价中点。参考价按成交量加权更新。</p></div>
+        <div><span>02</span><p><b>行动选择</b> 对每个可选行动计算需求、物质、性格与学习价值，叠加 Gumbel 探索噪声后选择最大值。</p></div>
+        <div><span>03</span><p><b>财富不平等</b> Gini = 2Σ(i·xᵢ)/(nΣx) − (n+1)/n，x 为 现金 + 库存市价 + 工具残值。</p></div>
+      </div>
+      <div class="model-footer">
+        <span>确定性种子 · 可复现实验</span>
+        <button class="text-button" id="modal-reset">用该种子重置</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-mark">G</div>
+    <p>正在生成世界地形与社会初始条件…</p>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

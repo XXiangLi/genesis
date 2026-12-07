@@ -1,0 +1,3854 @@
+{
+  "format": "genesis-benchmark",
+  "generatedAt": "2026-12-07T20:07:56.076Z",
+  "cycles": 500,
+  "seeds": [
+    "genesis-04",
+    "river-07",
+    "aurora-09"
+  ],
+  "engine": {
+    "version": "1.0.0",
+    "determinism": {
+      "equalSummary": true,
+      "equalPopulation": true,
+      "equalGini": true,
+      "equalLastEvent": true,
+      "day": 120,
+      "population": 193,
+      "gini": 0.4467
+    },
+    "llmUsed": false,
+    "timeModel": "1 tick = 1 cycle; 36 cycles/season; 144 cycles/year"
+  },
+  "baselines": [
+    {
+      "seed": "genesis-04",
+      "cycles": 500,
+      "snapshots": [
+        {
+          "day": 0,
+          "population": 100,
+          "adults": 100,
+          "children": 0,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 0,
+          "trades": 0,
+          "tradeVolume": 0,
+          "gini": 0.0772,
+          "meanWealth": 41.16,
+          "medianWealth": 40.93,
+          "top10Share": 0.126,
+          "bottom50Share": 0.445,
+          "organizations": 0,
+          "orgCoverage": 0,
+          "specialization": 0,
+          "foodPrice": 2,
+          "toolPrice": 9,
+          "woodPrice": 1.35,
+          "prices": {
+            "food": 2,
+            "wood": 1.35,
+            "stone": 1.8,
+            "ore": 3.2,
+            "tools": 9,
+            "trinkets": 6
+          },
+          "resourceDepletion": 0.187,
+          "avgHealth": 87.7,
+          "avgSatiety": 70.9,
+          "occupations": [
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 100,
+              "share": 1
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0,
+            "learning": 0,
+            "stochastic": 0,
+            "llm": 0
+          }
+        },
+        {
+          "day": 25,
+          "population": 127,
+          "adults": 112,
+          "children": 15,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 312.53,
+          "trades": 53,
+          "tradeVolume": 78.87,
+          "gini": 0.3419,
+          "meanWealth": 46.12,
+          "medianWealth": 47.11,
+          "top10Share": 0.209,
+          "bottom50Share": 0.26,
+          "organizations": 1,
+          "orgCoverage": 0.016,
+          "specialization": 0.457,
+          "foodPrice": 1.99,
+          "toolPrice": 11.446,
+          "woodPrice": 1.431,
+          "prices": {
+            "food": 1.99,
+            "wood": 1.431,
+            "stone": 1.709,
+            "ore": 3.182,
+            "tools": 11.446,
+            "trinkets": 4.256
+          },
+          "resourceDepletion": 0.086,
+          "avgHealth": 89.4,
+          "avgSatiety": 100,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 73,
+              "share": 0.5748031496062992
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 22,
+              "share": 0.1732283464566929
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 16,
+              "share": 0.12598425196850394
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 6,
+              "share": 0.047244094488188976
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 6,
+              "share": 0.047244094488188976
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 2,
+              "share": 0.015748031496062992
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 2,
+              "share": 0.015748031496062992
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.465,
+            "learning": 0.303,
+            "stochastic": 0.232,
+            "llm": 0
+          }
+        },
+        {
+          "day": 50,
+          "population": 144,
+          "adults": 131,
+          "children": 13,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 246.21,
+          "trades": 22,
+          "tradeVolume": 19.77,
+          "gini": 0.4212,
+          "meanWealth": 53.44,
+          "medianWealth": 52.83,
+          "top10Share": 0.238,
+          "bottom50Share": 0.187,
+          "organizations": 5,
+          "orgCoverage": 0.069,
+          "specialization": 0.697,
+          "foodPrice": 1.539,
+          "toolPrice": 10.917,
+          "woodPrice": 1.267,
+          "prices": {
+            "food": 1.539,
+            "wood": 1.267,
+            "stone": 1.602,
+            "ore": 2.58,
+            "tools": 10.917,
+            "trinkets": 1.764
+          },
+          "resourceDepletion": 0.079,
+          "avgHealth": 92.2,
+          "avgSatiety": 99.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 111,
+              "share": 0.7708333333333334
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 13,
+              "share": 0.09027777777777778
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 9,
+              "share": 0.0625
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 6,
+              "share": 0.041666666666666664
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 5,
+              "share": 0.034722222222222224
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.436,
+            "learning": 0.338,
+            "stochastic": 0.226,
+            "llm": 0
+          }
+        },
+        {
+          "day": 100,
+          "population": 179,
+          "adults": 167,
+          "children": 12,
+          "births": 1,
+          "deaths": 0,
+          "gdp": 212.58,
+          "trades": 40,
+          "tradeVolume": 23.17,
+          "gini": 0.4735,
+          "meanWealth": 55.71,
+          "medianWealth": 42.2,
+          "top10Share": 0.261,
+          "bottom50Share": 0.133,
+          "organizations": 10,
+          "orgCoverage": 0.128,
+          "specialization": 0.674,
+          "foodPrice": 1.195,
+          "toolPrice": 11.052,
+          "woodPrice": 1.048,
+          "prices": {
+            "food": 1.195,
+            "wood": 1.048,
+            "stone": 1.431,
+            "ore": 2.581,
+            "tools": 11.052,
+            "trinkets": 2.258
+          },
+          "resourceDepletion": 0.089,
+          "avgHealth": 94.8,
+          "avgSatiety": 99.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 139,
+              "share": 0.776536312849162
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 15,
+              "share": 0.08379888268156424
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 11,
+              "share": 0.061452513966480445
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 6,
+              "share": 0.0335195530726257
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.027932960893854747
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 2,
+              "share": 0.0111731843575419
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 1,
+              "share": 0.00558659217877095
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.457,
+            "learning": 0.301,
+            "stochastic": 0.242,
+            "llm": 0
+          }
+        },
+        {
+          "day": 200,
+          "population": 223,
+          "adults": 219,
+          "children": 4,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 240.42,
+          "trades": 22,
+          "tradeVolume": 6.64,
+          "gini": 0.513,
+          "meanWealth": 40.31,
+          "medianWealth": 25.8,
+          "top10Share": 0.337,
+          "bottom50Share": 0.138,
+          "organizations": 27,
+          "orgCoverage": 0.417,
+          "specialization": 0.688,
+          "foodPrice": 0.806,
+          "toolPrice": 4.219,
+          "woodPrice": 0.819,
+          "prices": {
+            "food": 0.806,
+            "wood": 0.819,
+            "stone": 1.309,
+            "ore": 2.327,
+            "tools": 4.219,
+            "trinkets": 1.65
+          },
+          "resourceDepletion": 0.132,
+          "avgHealth": 95.4,
+          "avgSatiety": 99.1,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 185,
+              "share": 0.8295964125560538
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 14,
+              "share": 0.06278026905829596
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 12,
+              "share": 0.053811659192825115
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 5,
+              "share": 0.02242152466367713
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 4,
+              "share": 0.017937219730941704
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 3,
+              "share": 0.013452914798206279
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.484,
+            "learning": 0.264,
+            "stochastic": 0.252,
+            "llm": 0
+          }
+        },
+        {
+          "day": 300,
+          "population": 208,
+          "adults": 200,
+          "children": 8,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 104.7,
+          "trades": 43,
+          "tradeVolume": 8.24,
+          "gini": 0.5016,
+          "meanWealth": 38.45,
+          "medianWealth": 27.06,
+          "top10Share": 0.349,
+          "bottom50Share": 0.15,
+          "organizations": 27,
+          "orgCoverage": 0.51,
+          "specialization": 0.637,
+          "foodPrice": 0.663,
+          "toolPrice": 6.129,
+          "woodPrice": 0.661,
+          "prices": {
+            "food": 0.663,
+            "wood": 0.661,
+            "stone": 1.165,
+            "ore": 2.362,
+            "tools": 6.129,
+            "trinkets": 0.906
+          },
+          "resourceDepletion": 0.158,
+          "avgHealth": 94.4,
+          "avgSatiety": 99.6,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 163,
+              "share": 0.7836538461538461
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 16,
+              "share": 0.07692307692307693
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 12,
+              "share": 0.057692307692307696
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 8,
+              "share": 0.038461538461538464
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 6,
+              "share": 0.028846153846153848
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 3,
+              "share": 0.014423076923076924
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.472,
+            "learning": 0.243,
+            "stochastic": 0.285,
+            "llm": 0
+          }
+        },
+        {
+          "day": 400,
+          "population": 166,
+          "adults": 154,
+          "children": 12,
+          "births": 1,
+          "deaths": 0,
+          "gdp": 90.5,
+          "trades": 31,
+          "tradeVolume": 8.59,
+          "gini": 0.3707,
+          "meanWealth": 53.29,
+          "medianWealth": 60.67,
+          "top10Share": 0.232,
+          "bottom50Share": 0.235,
+          "organizations": 24,
+          "orgCoverage": 0.47,
+          "specialization": 0.6,
+          "foodPrice": 0.865,
+          "toolPrice": 6.486,
+          "woodPrice": 0.695,
+          "prices": {
+            "food": 0.865,
+            "wood": 0.695,
+            "stone": 1.405,
+            "ore": 2.569,
+            "tools": 6.486,
+            "trinkets": 0.8
+          },
+          "resourceDepletion": 0.145,
+          "avgHealth": 94.1,
+          "avgSatiety": 99.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 122,
+              "share": 0.7349397590361446
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 14,
+              "share": 0.08433734939759036
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 11,
+              "share": 0.06626506024096386
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 8,
+              "share": 0.04819277108433735
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 5,
+              "share": 0.030120481927710843
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 5,
+              "share": 0.030120481927710843
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 1,
+              "share": 0.006024096385542169
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.445,
+            "learning": 0.28,
+            "stochastic": 0.276,
+            "llm": 0
+          }
+        },
+        {
+          "day": 500,
+          "population": 186,
+          "adults": 167,
+          "children": 19,
+          "births": 1,
+          "deaths": 0,
+          "gdp": 100.94,
+          "trades": 45,
+          "tradeVolume": 13,
+          "gini": 0.4599,
+          "meanWealth": 41.36,
+          "medianWealth": 36.05,
+          "top10Share": 0.253,
+          "bottom50Share": 0.135,
+          "organizations": 20,
+          "orgCoverage": 0.457,
+          "specialization": 0.643,
+          "foodPrice": 0.848,
+          "toolPrice": 7.439,
+          "woodPrice": 0.832,
+          "prices": {
+            "food": 0.848,
+            "wood": 0.832,
+            "stone": 1.253,
+            "ore": 2.621,
+            "tools": 7.439,
+            "trinkets": 0.764
+          },
+          "resourceDepletion": 0.162,
+          "avgHealth": 93.5,
+          "avgSatiety": 99.2,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 134,
+              "share": 0.7204301075268817
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 22,
+              "share": 0.11827956989247312
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 14,
+              "share": 0.07526881720430108
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 9,
+              "share": 0.04838709677419355
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 5,
+              "share": 0.026881720430107527
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 2,
+              "share": 0.010752688172043012
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.462,
+            "learning": 0.258,
+            "stochastic": 0.279,
+            "llm": 0
+          }
+        }
+      ],
+      "firstBirthDay": 1,
+      "firstDeathDay": 219,
+      "firstOrganizationDay": 19,
+      "occupationPeaks": {
+        "wanderer": {
+          "label": "游民",
+          "count": 100,
+          "day": 1
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 42,
+          "day": 12
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 36,
+          "day": 6
+        },
+        "forager": {
+          "label": "采集者",
+          "count": 198,
+          "day": 210
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 6,
+          "day": 168
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 21,
+          "day": 234
+        }
+      },
+      "occupationPeaksMature": {
+        "forager": {
+          "label": "采集者",
+          "count": 198,
+          "day": 210
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 24,
+          "day": 144
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 10,
+          "day": 114
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 21,
+          "day": 234
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 6,
+          "day": 168
+        },
+        "wanderer": {
+          "label": "游民",
+          "count": 10,
+          "day": 276
+        }
+      },
+      "peakPopulation": 230,
+      "troughPopulation": 100,
+      "final": {
+        "seed": "genesis-04",
+        "day": 500,
+        "population": 186,
+        "births": 286,
+        "deaths": 200,
+        "gini": 0.4599,
+        "trades": 18506,
+        "volume": 8312.5,
+        "organizations": 20,
+        "specialization": 0.643,
+        "prices": {
+          "food": 0.848,
+          "wood": 0.832,
+          "stone": 1.253,
+          "ore": 2.621,
+          "tools": 7.439,
+          "trinkets": 0.764
+        },
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 134,
+            "share": 0.7204301075268817
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 22,
+            "share": 0.11827956989247312
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 14,
+            "share": 0.07526881720430108
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 9,
+            "share": 0.04838709677419355
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 5,
+            "share": 0.026881720430107527
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 2,
+            "share": 0.010752688172043012
+          }
+        ],
+        "drivers": {
+          "rule": 0.462,
+          "learning": 0.258,
+          "stochastic": 0.279,
+          "llm": 0
+        }
+      },
+      "metrics": {
+        "day": 500,
+        "population": 186,
+        "adults": 167,
+        "children": 19,
+        "births": 1,
+        "deaths": 0,
+        "gdp": 100.94,
+        "trades": 45,
+        "tradeVolume": 13,
+        "gini": 0.4599,
+        "meanWealth": 41.36,
+        "medianWealth": 36.05,
+        "top10Share": 0.253,
+        "bottom50Share": 0.135,
+        "organizations": 20,
+        "orgCoverage": 0.457,
+        "specialization": 0.643,
+        "foodPrice": 0.848,
+        "toolPrice": 7.439,
+        "woodPrice": 0.832,
+        "prices": {
+          "food": 0.848,
+          "wood": 0.832,
+          "stone": 1.253,
+          "ore": 2.621,
+          "tools": 7.439,
+          "trinkets": 0.764
+        },
+        "resourceDepletion": 0.162,
+        "avgHealth": 93.5,
+        "avgSatiety": 99.2,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 134,
+            "share": 0.7204301075268817
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 22,
+            "share": 0.11827956989247312
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 14,
+            "share": 0.07526881720430108
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 9,
+            "share": 0.04838709677419355
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 5,
+            "share": 0.026881720430107527
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 2,
+            "share": 0.010752688172043012
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.462,
+          "learning": 0.258,
+          "stochastic": 0.279,
+          "llm": 0
+        }
+      },
+      "lineage": {
+        "totalBirths": 286,
+        "totalDeaths": 200,
+        "living": 186,
+        "generationsObserved": 5
+      },
+      "organizations": [
+        {
+          "name": "雾谷契",
+          "charter": "互助型",
+          "foundedDay": 287,
+          "members": 10,
+          "treasury": 1.19
+        },
+        {
+          "name": "铜钟社",
+          "charter": "共居型",
+          "foundedDay": 431,
+          "members": 8,
+          "treasury": 6.52
+        },
+        {
+          "name": "河湾社",
+          "charter": "互助型",
+          "foundedDay": 330,
+          "members": 7,
+          "treasury": 15.89
+        },
+        {
+          "name": "远岸社",
+          "charter": "互助型",
+          "foundedDay": 67,
+          "members": 6,
+          "treasury": 123.33
+        },
+        {
+          "name": "河湾团",
+          "charter": "互助型",
+          "foundedDay": 105,
+          "members": 6,
+          "treasury": 29.75
+        },
+        {
+          "name": "桑林会",
+          "charter": "共居型",
+          "foundedDay": 399,
+          "members": 6,
+          "treasury": 46.86
+        },
+        {
+          "name": "桑林族",
+          "charter": "进取型",
+          "foundedDay": 155,
+          "members": 5,
+          "treasury": 25.2
+        },
+        {
+          "name": "白榆团",
+          "charter": "互助型",
+          "foundedDay": 423,
+          "members": 5,
+          "treasury": 3.39
+        }
+      ],
+      "organizationCount": 20,
+      "tradeTotal": 18506,
+      "volumeTotal": 8312.53,
+      "prices": {
+        "food": 0.848,
+        "wood": 0.832,
+        "stone": 1.253,
+        "ore": 2.621,
+        "tools": 7.439,
+        "trinkets": 0.764
+      },
+      "resourceStock": {
+        "food": 25115,
+        "wood": 8082.5,
+        "stone": 210.2,
+        "ore": 145
+      },
+      "behaviorDrivers": {
+        "rule": 0.462,
+        "learning": 0.258,
+        "stochastic": 0.279,
+        "llm": 0
+      },
+      "errors": null
+    },
+    {
+      "seed": "river-07",
+      "cycles": 500,
+      "snapshots": [
+        {
+          "day": 0,
+          "population": 100,
+          "adults": 100,
+          "children": 0,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 0,
+          "trades": 0,
+          "tradeVolume": 0,
+          "gini": 0.078,
+          "meanWealth": 41.67,
+          "medianWealth": 41.14,
+          "top10Share": 0.125,
+          "bottom50Share": 0.444,
+          "organizations": 0,
+          "orgCoverage": 0,
+          "specialization": 0,
+          "foodPrice": 2,
+          "toolPrice": 9,
+          "woodPrice": 1.35,
+          "prices": {
+            "food": 2,
+            "wood": 1.35,
+            "stone": 1.8,
+            "ore": 3.2,
+            "tools": 9,
+            "trinkets": 6
+          },
+          "resourceDepletion": 0.188,
+          "avgHealth": 87.4,
+          "avgSatiety": 72.9,
+          "occupations": [
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 100,
+              "share": 1
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0,
+            "learning": 0,
+            "stochastic": 0,
+            "llm": 0
+          }
+        },
+        {
+          "day": 25,
+          "population": 127,
+          "adults": 111,
+          "children": 16,
+          "births": 1,
+          "deaths": 0,
+          "gdp": 245.36,
+          "trades": 53,
+          "tradeVolume": 78.15,
+          "gini": 0.3562,
+          "meanWealth": 45,
+          "medianWealth": 47.98,
+          "top10Share": 0.209,
+          "bottom50Share": 0.242,
+          "organizations": 1,
+          "orgCoverage": 0.016,
+          "specialization": 0.57,
+          "foodPrice": 1.858,
+          "toolPrice": 12.584,
+          "woodPrice": 1.254,
+          "prices": {
+            "food": 1.858,
+            "wood": 1.254,
+            "stone": 1.715,
+            "ore": 3.197,
+            "tools": 12.584,
+            "trinkets": 3.045
+          },
+          "resourceDepletion": 0.088,
+          "avgHealth": 89.5,
+          "avgSatiety": 99.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 84,
+              "share": 0.6614173228346457
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 17,
+              "share": 0.13385826771653545
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 13,
+              "share": 0.10236220472440945
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 5,
+              "share": 0.03937007874015748
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.03937007874015748
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 3,
+              "share": 0.023622047244094488
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.47,
+            "learning": 0.306,
+            "stochastic": 0.225,
+            "llm": 0
+          }
+        },
+        {
+          "day": 50,
+          "population": 139,
+          "adults": 131,
+          "children": 8,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 241.55,
+          "trades": 17,
+          "tradeVolume": 25.33,
+          "gini": 0.4061,
+          "meanWealth": 55.59,
+          "medianWealth": 61.24,
+          "top10Share": 0.226,
+          "bottom50Share": 0.199,
+          "organizations": 4,
+          "orgCoverage": 0.065,
+          "specialization": 0.718,
+          "foodPrice": 1.416,
+          "toolPrice": 12.816,
+          "woodPrice": 1.184,
+          "prices": {
+            "food": 1.416,
+            "wood": 1.184,
+            "stone": 1.466,
+            "ore": 2.733,
+            "tools": 12.816,
+            "trinkets": 2.388
+          },
+          "resourceDepletion": 0.076,
+          "avgHealth": 93,
+          "avgSatiety": 100,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 111,
+              "share": 0.7985611510791367
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 11,
+              "share": 0.07913669064748201
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 8,
+              "share": 0.05755395683453238
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.03597122302158273
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 3,
+              "share": 0.02158273381294964
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 1,
+              "share": 0.007194244604316547
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.437,
+            "learning": 0.343,
+            "stochastic": 0.22,
+            "llm": 0
+          }
+        },
+        {
+          "day": 100,
+          "population": 168,
+          "adults": 160,
+          "children": 8,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 191.45,
+          "trades": 31,
+          "tradeVolume": 8.49,
+          "gini": 0.4785,
+          "meanWealth": 53.99,
+          "medianWealth": 44.12,
+          "top10Share": 0.261,
+          "bottom50Share": 0.128,
+          "organizations": 13,
+          "orgCoverage": 0.202,
+          "specialization": 0.586,
+          "foodPrice": 1.254,
+          "toolPrice": 12.1,
+          "woodPrice": 0.961,
+          "prices": {
+            "food": 1.254,
+            "wood": 0.961,
+            "stone": 1.479,
+            "ore": 2.686,
+            "tools": 12.1,
+            "trinkets": 2.114
+          },
+          "resourceDepletion": 0.093,
+          "avgHealth": 95.4,
+          "avgSatiety": 98.5,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 125,
+              "share": 0.7440476190476191
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 12,
+              "share": 0.07142857142857142
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 11,
+              "share": 0.06547619047619048
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 8,
+              "share": 0.047619047619047616
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 6,
+              "share": 0.03571428571428571
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 3,
+              "share": 0.017857142857142856
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 3,
+              "share": 0.017857142857142856
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.5,
+            "learning": 0.269,
+            "stochastic": 0.232,
+            "llm": 0
+          }
+        },
+        {
+          "day": 200,
+          "population": 195,
+          "adults": 189,
+          "children": 6,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 236.35,
+          "trades": 15,
+          "tradeVolume": 2.93,
+          "gini": 0.4874,
+          "meanWealth": 47.32,
+          "medianWealth": 34.58,
+          "top10Share": 0.297,
+          "bottom50Share": 0.137,
+          "organizations": 22,
+          "orgCoverage": 0.436,
+          "specialization": 0.699,
+          "foodPrice": 0.975,
+          "toolPrice": 5.288,
+          "woodPrice": 0.985,
+          "prices": {
+            "food": 0.975,
+            "wood": 0.985,
+            "stone": 1.347,
+            "ore": 2.248,
+            "tools": 5.288,
+            "trinkets": 1.368
+          },
+          "resourceDepletion": 0.105,
+          "avgHealth": 91.4,
+          "avgSatiety": 95.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 162,
+              "share": 0.8307692307692308
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 9,
+              "share": 0.046153846153846156
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 8,
+              "share": 0.041025641025641026
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 7,
+              "share": 0.035897435897435895
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 5,
+              "share": 0.02564102564102564
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 4,
+              "share": 0.020512820512820513
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.495,
+            "learning": 0.273,
+            "stochastic": 0.232,
+            "llm": 0
+          }
+        },
+        {
+          "day": 300,
+          "population": 197,
+          "adults": 184,
+          "children": 13,
+          "births": 1,
+          "deaths": 1,
+          "gdp": 160.09,
+          "trades": 47,
+          "tradeVolume": 14.35,
+          "gini": 0.485,
+          "meanWealth": 47.07,
+          "medianWealth": 32.22,
+          "top10Share": 0.292,
+          "bottom50Share": 0.137,
+          "organizations": 21,
+          "orgCoverage": 0.487,
+          "specialization": 0.688,
+          "foodPrice": 1.073,
+          "toolPrice": 7.636,
+          "woodPrice": 0.719,
+          "prices": {
+            "food": 1.073,
+            "wood": 0.719,
+            "stone": 1.222,
+            "ore": 2.362,
+            "tools": 7.636,
+            "trinkets": 0.681
+          },
+          "resourceDepletion": 0.116,
+          "avgHealth": 91.4,
+          "avgSatiety": 96.7,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 157,
+              "share": 0.7969543147208121
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 13,
+              "share": 0.06598984771573604
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 10,
+              "share": 0.050761421319796954
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 9,
+              "share": 0.04568527918781726
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.025380710659898477
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 3,
+              "share": 0.015228426395939087
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.503,
+            "learning": 0.25,
+            "stochastic": 0.248,
+            "llm": 0
+          }
+        },
+        {
+          "day": 400,
+          "population": 181,
+          "adults": 165,
+          "children": 16,
+          "births": 2,
+          "deaths": 0,
+          "gdp": 132.87,
+          "trades": 71,
+          "tradeVolume": 26.66,
+          "gini": 0.4238,
+          "meanWealth": 65.56,
+          "medianWealth": 62.5,
+          "top10Share": 0.231,
+          "bottom50Share": 0.172,
+          "organizations": 16,
+          "orgCoverage": 0.298,
+          "specialization": 0.726,
+          "foodPrice": 1.435,
+          "toolPrice": 7.89,
+          "woodPrice": 0.86,
+          "prices": {
+            "food": 1.435,
+            "wood": 0.86,
+            "stone": 1.204,
+            "ore": 2.474,
+            "tools": 7.89,
+            "trinkets": 0.828
+          },
+          "resourceDepletion": 0.109,
+          "avgHealth": 93,
+          "avgSatiety": 99.8,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 141,
+              "share": 0.7790055248618785
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 19,
+              "share": 0.10497237569060773
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 12,
+              "share": 0.06629834254143646
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 4,
+              "share": 0.022099447513812154
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 3,
+              "share": 0.016574585635359115
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 2,
+              "share": 0.011049723756906077
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.488,
+            "learning": 0.272,
+            "stochastic": 0.24,
+            "llm": 0
+          }
+        },
+        {
+          "day": 500,
+          "population": 180,
+          "adults": 173,
+          "children": 7,
+          "births": 2,
+          "deaths": 0,
+          "gdp": 182.54,
+          "trades": 37,
+          "tradeVolume": 23.11,
+          "gini": 0.3017,
+          "meanWealth": 81.84,
+          "medianWealth": 104.2,
+          "top10Share": 0.18,
+          "bottom50Share": 0.282,
+          "organizations": 17,
+          "orgCoverage": 0.261,
+          "specialization": 0.886,
+          "foodPrice": 1.479,
+          "toolPrice": 8.838,
+          "woodPrice": 1.293,
+          "prices": {
+            "food": 1.479,
+            "wood": 1.293,
+            "stone": 1.221,
+            "ore": 2.652,
+            "tools": 8.838,
+            "trinkets": 1.358
+          },
+          "resourceDepletion": 0.099,
+          "avgHealth": 96.1,
+          "avgSatiety": 99.2,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 165,
+              "share": 0.9166666666666666
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 8,
+              "share": 0.044444444444444446
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 3,
+              "share": 0.016666666666666666
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 2,
+              "share": 0.011111111111111112
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 1,
+              "share": 0.005555555555555556
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 1,
+              "share": 0.005555555555555556
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.466,
+            "learning": 0.31,
+            "stochastic": 0.224,
+            "llm": 0
+          }
+        }
+      ],
+      "firstBirthDay": 1,
+      "firstDeathDay": 160,
+      "firstOrganizationDay": 10,
+      "occupationPeaks": {
+        "wanderer": {
+          "label": "游民",
+          "count": 100,
+          "day": 1
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 39,
+          "day": 6
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 45,
+          "day": 12
+        },
+        "forager": {
+          "label": "采集者",
+          "count": 182,
+          "day": 222
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 11,
+          "day": 270
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 7,
+          "day": 108
+        }
+      },
+      "occupationPeaksMature": {
+        "forager": {
+          "label": "采集者",
+          "count": 182,
+          "day": 222
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 20,
+          "day": 162
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 13,
+          "day": 324
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 7,
+          "day": 108
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 11,
+          "day": 270
+        },
+        "wanderer": {
+          "label": "游民",
+          "count": 11,
+          "day": 156
+        }
+      },
+      "peakPopulation": 204,
+      "troughPopulation": 100,
+      "final": {
+        "seed": "river-07",
+        "day": 500,
+        "population": 180,
+        "births": 267,
+        "deaths": 187,
+        "gini": 0.3017,
+        "trades": 18213,
+        "volume": 8248.8,
+        "organizations": 17,
+        "specialization": 0.886,
+        "prices": {
+          "food": 1.479,
+          "wood": 1.293,
+          "stone": 1.221,
+          "ore": 2.652,
+          "tools": 8.838,
+          "trinkets": 1.358
+        },
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 165,
+            "share": 0.9166666666666666
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 8,
+            "share": 0.044444444444444446
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 3,
+            "share": 0.016666666666666666
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 2,
+            "share": 0.011111111111111112
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 1,
+            "share": 0.005555555555555556
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 1,
+            "share": 0.005555555555555556
+          }
+        ],
+        "drivers": {
+          "rule": 0.466,
+          "learning": 0.31,
+          "stochastic": 0.224,
+          "llm": 0
+        }
+      },
+      "metrics": {
+        "day": 500,
+        "population": 180,
+        "adults": 173,
+        "children": 7,
+        "births": 2,
+        "deaths": 0,
+        "gdp": 182.54,
+        "trades": 37,
+        "tradeVolume": 23.11,
+        "gini": 0.3017,
+        "meanWealth": 81.84,
+        "medianWealth": 104.2,
+        "top10Share": 0.18,
+        "bottom50Share": 0.282,
+        "organizations": 17,
+        "orgCoverage": 0.261,
+        "specialization": 0.886,
+        "foodPrice": 1.479,
+        "toolPrice": 8.838,
+        "woodPrice": 1.293,
+        "prices": {
+          "food": 1.479,
+          "wood": 1.293,
+          "stone": 1.221,
+          "ore": 2.652,
+          "tools": 8.838,
+          "trinkets": 1.358
+        },
+        "resourceDepletion": 0.099,
+        "avgHealth": 96.1,
+        "avgSatiety": 99.2,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 165,
+            "share": 0.9166666666666666
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 8,
+            "share": 0.044444444444444446
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 3,
+            "share": 0.016666666666666666
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 2,
+            "share": 0.011111111111111112
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 1,
+            "share": 0.005555555555555556
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 1,
+            "share": 0.005555555555555556
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.466,
+          "learning": 0.31,
+          "stochastic": 0.224,
+          "llm": 0
+        }
+      },
+      "lineage": {
+        "totalBirths": 267,
+        "totalDeaths": 187,
+        "living": 180,
+        "generationsObserved": 5
+      },
+      "organizations": [
+        {
+          "name": "铜钟盟",
+          "charter": "共居型",
+          "foundedDay": 90,
+          "members": 7,
+          "treasury": 100.81
+        },
+        {
+          "name": "北辰会",
+          "charter": "互助型",
+          "foundedDay": 70,
+          "members": 5,
+          "treasury": 28.83
+        },
+        {
+          "name": "灰岩盟",
+          "charter": "互助型",
+          "foundedDay": 62,
+          "members": 3,
+          "treasury": 43.82
+        },
+        {
+          "name": "北辰团",
+          "charter": "共居型",
+          "foundedDay": 89,
+          "members": 3,
+          "treasury": 36.22
+        },
+        {
+          "name": "白榆团",
+          "charter": "互助型",
+          "foundedDay": 116,
+          "members": 3,
+          "treasury": 6.35
+        },
+        {
+          "name": "石桥社",
+          "charter": "互助型",
+          "foundedDay": 359,
+          "members": 3,
+          "treasury": 2.57
+        },
+        {
+          "name": "青岚团",
+          "charter": "共居型",
+          "foundedDay": 458,
+          "members": 3,
+          "treasury": 0.28
+        },
+        {
+          "name": "北辰族",
+          "charter": "进取型",
+          "foundedDay": 107,
+          "members": 2,
+          "treasury": 18.85
+        }
+      ],
+      "organizationCount": 17,
+      "tradeTotal": 18213,
+      "volumeTotal": 8248.827,
+      "prices": {
+        "food": 1.479,
+        "wood": 1.293,
+        "stone": 1.221,
+        "ore": 2.652,
+        "tools": 8.838,
+        "trinkets": 1.358
+      },
+      "resourceStock": {
+        "food": 25293.5,
+        "wood": 8310.1,
+        "stone": 1883.6,
+        "ore": 345.1
+      },
+      "behaviorDrivers": {
+        "rule": 0.466,
+        "learning": 0.31,
+        "stochastic": 0.224,
+        "llm": 0
+      },
+      "errors": null
+    },
+    {
+      "seed": "aurora-09",
+      "cycles": 500,
+      "snapshots": [
+        {
+          "day": 0,
+          "population": 100,
+          "adults": 100,
+          "children": 0,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 0,
+          "trades": 0,
+          "tradeVolume": 0,
+          "gini": 0.076,
+          "meanWealth": 42.44,
+          "medianWealth": 42.59,
+          "top10Share": 0.125,
+          "bottom50Share": 0.447,
+          "organizations": 0,
+          "orgCoverage": 0,
+          "specialization": 0,
+          "foodPrice": 2,
+          "toolPrice": 9,
+          "woodPrice": 1.35,
+          "prices": {
+            "food": 2,
+            "wood": 1.35,
+            "stone": 1.8,
+            "ore": 3.2,
+            "tools": 9,
+            "trinkets": 6
+          },
+          "resourceDepletion": 0.188,
+          "avgHealth": 88.4,
+          "avgSatiety": 71.7,
+          "occupations": [
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 100,
+              "share": 1
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0,
+            "learning": 0,
+            "stochastic": 0,
+            "llm": 0
+          }
+        },
+        {
+          "day": 25,
+          "population": 126,
+          "adults": 111,
+          "children": 15,
+          "births": 2,
+          "deaths": 0,
+          "gdp": 234.69,
+          "trades": 52,
+          "tradeVolume": 59.24,
+          "gini": 0.3283,
+          "meanWealth": 46.34,
+          "medianWealth": 51.29,
+          "top10Share": 0.2,
+          "bottom50Share": 0.266,
+          "organizations": 2,
+          "orgCoverage": 0.032,
+          "specialization": 0.557,
+          "foodPrice": 1.828,
+          "toolPrice": 11.922,
+          "woodPrice": 1.424,
+          "prices": {
+            "food": 1.828,
+            "wood": 1.424,
+            "stone": 1.679,
+            "ore": 3.301,
+            "tools": 11.922,
+            "trinkets": 2.818
+          },
+          "resourceDepletion": 0.088,
+          "avgHealth": 90.7,
+          "avgSatiety": 99.7,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 83,
+              "share": 0.6587301587301587
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 17,
+              "share": 0.1349206349206349
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 15,
+              "share": 0.11904761904761904
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.03968253968253968
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 2,
+              "share": 0.015873015873015872
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 2,
+              "share": 0.015873015873015872
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 2,
+              "share": 0.015873015873015872
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.455,
+            "learning": 0.313,
+            "stochastic": 0.232,
+            "llm": 0
+          }
+        },
+        {
+          "day": 50,
+          "population": 142,
+          "adults": 130,
+          "children": 12,
+          "births": 1,
+          "deaths": 0,
+          "gdp": 270.2,
+          "trades": 24,
+          "tradeVolume": 14.58,
+          "gini": 0.4158,
+          "meanWealth": 55.17,
+          "medianWealth": 61.54,
+          "top10Share": 0.222,
+          "bottom50Share": 0.18,
+          "organizations": 4,
+          "orgCoverage": 0.063,
+          "specialization": 0.606,
+          "foodPrice": 1.45,
+          "toolPrice": 10.064,
+          "woodPrice": 1.271,
+          "prices": {
+            "food": 1.45,
+            "wood": 1.271,
+            "stone": 1.502,
+            "ore": 2.832,
+            "tools": 10.064,
+            "trinkets": 2.384
+          },
+          "resourceDepletion": 0.072,
+          "avgHealth": 92.7,
+          "avgSatiety": 96.9,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 104,
+              "share": 0.7323943661971831
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 13,
+              "share": 0.09154929577464789
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 10,
+              "share": 0.07042253521126761
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 6,
+              "share": 0.04225352112676056
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.035211267605633804
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 3,
+              "share": 0.02112676056338028
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 1,
+              "share": 0.007042253521126761
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.455,
+            "learning": 0.326,
+            "stochastic": 0.219,
+            "llm": 0
+          }
+        },
+        {
+          "day": 100,
+          "population": 173,
+          "adults": 160,
+          "children": 13,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 224.09,
+          "trades": 38,
+          "tradeVolume": 15.77,
+          "gini": 0.5048,
+          "meanWealth": 54.33,
+          "medianWealth": 39.17,
+          "top10Share": 0.266,
+          "bottom50Share": 0.1,
+          "organizations": 12,
+          "orgCoverage": 0.173,
+          "specialization": 0.544,
+          "foodPrice": 1.201,
+          "toolPrice": 11.487,
+          "woodPrice": 1.063,
+          "prices": {
+            "food": 1.201,
+            "wood": 1.063,
+            "stone": 1.373,
+            "ore": 2.488,
+            "tools": 11.487,
+            "trinkets": 2.656
+          },
+          "resourceDepletion": 0.087,
+          "avgHealth": 92.8,
+          "avgSatiety": 96.1,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 118,
+              "share": 0.6820809248554913
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 16,
+              "share": 0.09248554913294797
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 15,
+              "share": 0.08670520231213873
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 11,
+              "share": 0.06358381502890173
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 8,
+              "share": 0.046242774566473986
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.028901734104046242
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.506,
+            "learning": 0.252,
+            "stochastic": 0.242,
+            "llm": 0
+          }
+        },
+        {
+          "day": 200,
+          "population": 222,
+          "adults": 211,
+          "children": 11,
+          "births": 0,
+          "deaths": 0,
+          "gdp": 188.89,
+          "trades": 39,
+          "tradeVolume": 12.16,
+          "gini": 0.4995,
+          "meanWealth": 46.19,
+          "medianWealth": 31.52,
+          "top10Share": 0.297,
+          "bottom50Share": 0.125,
+          "organizations": 33,
+          "orgCoverage": 0.455,
+          "specialization": 0.585,
+          "foodPrice": 0.838,
+          "toolPrice": 10.326,
+          "woodPrice": 0.779,
+          "prices": {
+            "food": 0.838,
+            "wood": 0.779,
+            "stone": 1.119,
+            "ore": 2.221,
+            "tools": 10.326,
+            "trinkets": 1.565
+          },
+          "resourceDepletion": 0.111,
+          "avgHealth": 94.6,
+          "avgSatiety": 97.4,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 167,
+              "share": 0.7522522522522522
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 14,
+              "share": 0.06306306306306306
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 12,
+              "share": 0.05405405405405406
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 12,
+              "share": 0.05405405405405406
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 8,
+              "share": 0.036036036036036036
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 7,
+              "share": 0.03153153153153153
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 2,
+              "share": 0.009009009009009009
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.469,
+            "learning": 0.271,
+            "stochastic": 0.26,
+            "llm": 0
+          }
+        },
+        {
+          "day": 300,
+          "population": 247,
+          "adults": 231,
+          "children": 16,
+          "births": 0,
+          "deaths": 1,
+          "gdp": 168.67,
+          "trades": 60,
+          "tradeVolume": 15.4,
+          "gini": 0.5365,
+          "meanWealth": 37.83,
+          "medianWealth": 21.98,
+          "top10Share": 0.328,
+          "bottom50Share": 0.097,
+          "organizations": 28,
+          "orgCoverage": 0.413,
+          "specialization": 0.41,
+          "foodPrice": 0.84,
+          "toolPrice": 10.24,
+          "woodPrice": 0.703,
+          "prices": {
+            "food": 0.84,
+            "wood": 0.703,
+            "stone": 1.084,
+            "ore": 2.319,
+            "tools": 10.24,
+            "trinkets": 0.851
+          },
+          "resourceDepletion": 0.148,
+          "avgHealth": 91.2,
+          "avgSatiety": 94.1,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 150,
+              "share": 0.6072874493927125
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 36,
+              "share": 0.145748987854251
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 16,
+              "share": 0.06477732793522267
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 16,
+              "share": 0.06477732793522267
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 12,
+              "share": 0.048582995951417005
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 11,
+              "share": 0.044534412955465584
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 6,
+              "share": 0.024291497975708502
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.542,
+            "learning": 0.209,
+            "stochastic": 0.249,
+            "llm": 0
+          }
+        },
+        {
+          "day": 400,
+          "population": 249,
+          "adults": 237,
+          "children": 12,
+          "births": 2,
+          "deaths": 4,
+          "gdp": 141.64,
+          "trades": 61,
+          "tradeVolume": 21.81,
+          "gini": 0.5235,
+          "meanWealth": 40.93,
+          "medianWealth": 25.92,
+          "top10Share": 0.307,
+          "bottom50Share": 0.115,
+          "organizations": 20,
+          "orgCoverage": 0.289,
+          "specialization": 0.621,
+          "foodPrice": 1.193,
+          "toolPrice": 9.687,
+          "woodPrice": 0.71,
+          "prices": {
+            "food": 1.193,
+            "wood": 0.71,
+            "stone": 1.23,
+            "ore": 2.482,
+            "tools": 9.687,
+            "trinkets": 0.897
+          },
+          "resourceDepletion": 0.144,
+          "avgHealth": 89.7,
+          "avgSatiety": 91.4,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 193,
+              "share": 0.7751004016064257
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 15,
+              "share": 0.060240963855421686
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 13,
+              "share": 0.05220883534136546
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 12,
+              "share": 0.04819277108433735
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 9,
+              "share": 0.03614457831325301
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 5,
+              "share": 0.020080321285140562
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 2,
+              "share": 0.008032128514056224
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.553,
+            "learning": 0.211,
+            "stochastic": 0.236,
+            "llm": 0
+          }
+        },
+        {
+          "day": 500,
+          "population": 223,
+          "adults": 214,
+          "children": 9,
+          "births": 2,
+          "deaths": 0,
+          "gdp": 173.72,
+          "trades": 23,
+          "tradeVolume": 11.09,
+          "gini": 0.4432,
+          "meanWealth": 36.58,
+          "medianWealth": 29.39,
+          "top10Share": 0.257,
+          "bottom50Share": 0.178,
+          "organizations": 18,
+          "orgCoverage": 0.336,
+          "specialization": 0.578,
+          "foodPrice": 1.02,
+          "toolPrice": 7.631,
+          "woodPrice": 0.742,
+          "prices": {
+            "food": 1.02,
+            "wood": 0.742,
+            "stone": 1.275,
+            "ore": 2.213,
+            "tools": 7.631,
+            "trinkets": 0.669
+          },
+          "resourceDepletion": 0.151,
+          "avgHealth": 88.3,
+          "avgSatiety": 93.5,
+          "occupations": [
+            {
+              "id": "forager",
+              "label": "采集者",
+              "color": "#9fce72",
+              "count": 167,
+              "share": 0.7488789237668162
+            },
+            {
+              "id": "mixed",
+              "label": "兼业者",
+              "color": "#8b9ba0",
+              "count": 16,
+              "share": 0.07174887892376682
+            },
+            {
+              "id": "wanderer",
+              "label": "游民",
+              "color": "#7e8d96",
+              "count": 14,
+              "share": 0.06278026905829596
+            },
+            {
+              "id": "artisan",
+              "label": "工匠",
+              "color": "#e2b96d",
+              "count": 13,
+              "share": 0.05829596412556054
+            },
+            {
+              "id": "child",
+              "label": "幼年",
+              "color": "#82b6d9",
+              "count": 9,
+              "share": 0.04035874439461883
+            },
+            {
+              "id": "miner",
+              "label": "采掘者",
+              "color": "#9aa6ad",
+              "count": 3,
+              "share": 0.013452914798206279
+            },
+            {
+              "id": "lumberjack",
+              "label": "伐木者",
+              "color": "#c6925c",
+              "count": 1,
+              "share": 0.004484304932735426
+            }
+          ],
+          "behaviorDrivers": {
+            "rule": 0.49,
+            "learning": 0.228,
+            "stochastic": 0.283,
+            "llm": 0
+          }
+        }
+      ],
+      "firstBirthDay": 1,
+      "firstDeathDay": 82,
+      "firstOrganizationDay": 6,
+      "occupationPeaks": {
+        "wanderer": {
+          "label": "游民",
+          "count": 100,
+          "day": 1
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 38,
+          "day": 6
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 40,
+          "day": 288
+        },
+        "forager": {
+          "label": "采集者",
+          "count": 204,
+          "day": 366
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 14,
+          "day": 162
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 10,
+          "day": 138
+        }
+      },
+      "occupationPeaksMature": {
+        "forager": {
+          "label": "采集者",
+          "count": 204,
+          "day": 366
+        },
+        "mixed": {
+          "label": "兼业者",
+          "count": 40,
+          "day": 288
+        },
+        "artisan": {
+          "label": "工匠",
+          "count": 15,
+          "day": 486
+        },
+        "wanderer": {
+          "label": "游民",
+          "count": 25,
+          "day": 480
+        },
+        "miner": {
+          "label": "采掘者",
+          "count": 14,
+          "day": 162
+        },
+        "lumberjack": {
+          "label": "伐木者",
+          "count": 10,
+          "day": 138
+        }
+      },
+      "peakPopulation": 262,
+      "troughPopulation": 100,
+      "final": {
+        "seed": "aurora-09",
+        "day": 500,
+        "population": 223,
+        "births": 363,
+        "deaths": 240,
+        "gini": 0.4432,
+        "trades": 22779,
+        "volume": 10403.8,
+        "organizations": 18,
+        "specialization": 0.578,
+        "prices": {
+          "food": 1.02,
+          "wood": 0.742,
+          "stone": 1.275,
+          "ore": 2.213,
+          "tools": 7.631,
+          "trinkets": 0.669
+        },
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 167,
+            "share": 0.7488789237668162
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 16,
+            "share": 0.07174887892376682
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 14,
+            "share": 0.06278026905829596
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 13,
+            "share": 0.05829596412556054
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 9,
+            "share": 0.04035874439461883
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 3,
+            "share": 0.013452914798206279
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 1,
+            "share": 0.004484304932735426
+          }
+        ],
+        "drivers": {
+          "rule": 0.49,
+          "learning": 0.228,
+          "stochastic": 0.283,
+          "llm": 0
+        }
+      },
+      "metrics": {
+        "day": 500,
+        "population": 223,
+        "adults": 214,
+        "children": 9,
+        "births": 2,
+        "deaths": 0,
+        "gdp": 173.72,
+        "trades": 23,
+        "tradeVolume": 11.09,
+        "gini": 0.4432,
+        "meanWealth": 36.58,
+        "medianWealth": 29.39,
+        "top10Share": 0.257,
+        "bottom50Share": 0.178,
+        "organizations": 18,
+        "orgCoverage": 0.336,
+        "specialization": 0.578,
+        "foodPrice": 1.02,
+        "toolPrice": 7.631,
+        "woodPrice": 0.742,
+        "prices": {
+          "food": 1.02,
+          "wood": 0.742,
+          "stone": 1.275,
+          "ore": 2.213,
+          "tools": 7.631,
+          "trinkets": 0.669
+        },
+        "resourceDepletion": 0.151,
+        "avgHealth": 88.3,
+        "avgSatiety": 93.5,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 167,
+            "share": 0.7488789237668162
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 16,
+            "share": 0.07174887892376682
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 14,
+            "share": 0.06278026905829596
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 13,
+            "share": 0.05829596412556054
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 9,
+            "share": 0.04035874439461883
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 3,
+            "share": 0.013452914798206279
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 1,
+            "share": 0.004484304932735426
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.49,
+          "learning": 0.228,
+          "stochastic": 0.283,
+          "llm": 0
+        }
+      },
+      "lineage": {
+        "totalBirths": 363,
+        "totalDeaths": 240,
+        "living": 223,
+        "generationsObserved": 4
+      },
+      "organizations": [
+        {
+          "name": "石桥契",
+          "charter": "共居型",
+          "foundedDay": 42,
+          "members": 12,
+          "treasury": 73.14
+        },
+        {
+          "name": "星野盟",
+          "charter": "互助型",
+          "foundedDay": 117,
+          "members": 11,
+          "treasury": 0
+        },
+        {
+          "name": "石桥会",
+          "charter": "共居型",
+          "foundedDay": 284,
+          "members": 10,
+          "treasury": 91.71
+        },
+        {
+          "name": "铜钟社",
+          "charter": "进取型",
+          "foundedDay": 65,
+          "members": 5,
+          "treasury": 0.7
+        },
+        {
+          "name": "长河契",
+          "charter": "共居型",
+          "foundedDay": 98,
+          "members": 5,
+          "treasury": 1.57
+        },
+        {
+          "name": "长河社",
+          "charter": "共居型",
+          "foundedDay": 69,
+          "members": 4,
+          "treasury": 32.17
+        },
+        {
+          "name": "白榆契",
+          "charter": "共居型",
+          "foundedDay": 466,
+          "members": 4,
+          "treasury": 5.44
+        },
+        {
+          "name": "铜钟会",
+          "charter": "共居型",
+          "foundedDay": 347,
+          "members": 3,
+          "treasury": 66.29
+        }
+      ],
+      "organizationCount": 18,
+      "tradeTotal": 22779,
+      "volumeTotal": 10403.757,
+      "prices": {
+        "food": 1.02,
+        "wood": 0.742,
+        "stone": 1.275,
+        "ore": 2.213,
+        "tools": 7.631,
+        "trinkets": 0.669
+      },
+      "resourceStock": {
+        "food": 24780.2,
+        "wood": 7785.4,
+        "stone": 923.2,
+        "ore": 221.6
+      },
+      "behaviorDrivers": {
+        "rule": 0.49,
+        "learning": 0.228,
+        "stochastic": 0.283,
+        "llm": 0
+      },
+      "errors": null
+    }
+  ],
+  "interventions": {
+    "control": {
+      "at": {
+        "day": 220,
+        "population": 227,
+        "adults": 221,
+        "children": 6,
+        "births": 1,
+        "deaths": 1,
+        "gdp": 147.97,
+        "trades": 18,
+        "tradeVolume": 7.19,
+        "gini": 0.4695,
+        "meanWealth": 46.21,
+        "medianWealth": 34.29,
+        "top10Share": 0.315,
+        "bottom50Share": 0.169,
+        "organizations": 29,
+        "orgCoverage": 0.476,
+        "specialization": 0.751,
+        "foodPrice": 0.95,
+        "toolPrice": 1.588,
+        "woodPrice": 0.787,
+        "prices": {
+          "food": 0.95,
+          "wood": 0.787,
+          "stone": 1.34,
+          "ore": 2.666,
+          "tools": 1.588,
+          "trinkets": 1.938
+        },
+        "resourceDepletion": 0.13,
+        "avgHealth": 96,
+        "avgSatiety": 98.5,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 196,
+            "share": 0.8634361233480177
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 14,
+            "share": 0.06167400881057269
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 6,
+            "share": 0.02643171806167401
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 4,
+            "share": 0.01762114537444934
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.01762114537444934
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 3,
+            "share": 0.013215859030837005
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.466,
+          "learning": 0.275,
+          "stochastic": 0.259,
+          "llm": 0
+        }
+      },
+      "after30": {
+        "day": 250,
+        "population": 222,
+        "adults": 219,
+        "children": 3,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 115.34,
+        "trades": 29,
+        "tradeVolume": 9.83,
+        "gini": 0.4753,
+        "meanWealth": 41.7,
+        "medianWealth": 34.03,
+        "top10Share": 0.333,
+        "bottom50Share": 0.173,
+        "organizations": 30,
+        "orgCoverage": 0.509,
+        "specialization": 0.587,
+        "foodPrice": 0.636,
+        "toolPrice": 5.951,
+        "woodPrice": 0.707,
+        "prices": {
+          "food": 0.636,
+          "wood": 0.707,
+          "stone": 1.139,
+          "ore": 2.189,
+          "tools": 5.951,
+          "trinkets": 1.249
+        },
+        "resourceDepletion": 0.153,
+        "avgHealth": 96.1,
+        "avgSatiety": 96.3,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 172,
+            "share": 0.7747747747747747
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 20,
+            "share": 0.09009009009009009
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 14,
+            "share": 0.06306306306306306
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 8,
+            "share": 0.036036036036036036
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.018018018018018018
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 3,
+            "share": 0.013513513513513514
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 1,
+            "share": 0.0045045045045045045
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.475,
+          "learning": 0.257,
+          "stochastic": 0.267,
+          "llm": 0
+        }
+      },
+      "foodPriceChange30": -0.3305
+    },
+    "drought": {
+      "before": {
+        "day": 220,
+        "population": 227,
+        "adults": 221,
+        "children": 6,
+        "births": 1,
+        "deaths": 1,
+        "gdp": 147.97,
+        "trades": 18,
+        "tradeVolume": 7.19,
+        "gini": 0.4695,
+        "meanWealth": 46.21,
+        "medianWealth": 34.29,
+        "top10Share": 0.315,
+        "bottom50Share": 0.169,
+        "organizations": 29,
+        "orgCoverage": 0.476,
+        "specialization": 0.751,
+        "foodPrice": 0.95,
+        "toolPrice": 1.588,
+        "woodPrice": 0.787,
+        "prices": {
+          "food": 0.95,
+          "wood": 0.787,
+          "stone": 1.34,
+          "ore": 2.666,
+          "tools": 1.588,
+          "trinkets": 1.938
+        },
+        "resourceDepletion": 0.13,
+        "avgHealth": 96,
+        "avgSatiety": 98.5,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 196,
+            "share": 0.8634361233480177
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 14,
+            "share": 0.06167400881057269
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 6,
+            "share": 0.02643171806167401
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 4,
+            "share": 0.01762114537444934
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.01762114537444934
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 3,
+            "share": 0.013215859030837005
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.466,
+          "learning": 0.275,
+          "stochastic": 0.259,
+          "llm": 0
+        }
+      },
+      "after": {
+        "day": 250,
+        "population": 223,
+        "adults": 219,
+        "children": 4,
+        "births": 0,
+        "deaths": 1,
+        "gdp": 95.9,
+        "trades": 37,
+        "tradeVolume": 9.11,
+        "gini": 0.501,
+        "meanWealth": 41.73,
+        "medianWealth": 30.12,
+        "top10Share": 0.337,
+        "bottom50Share": 0.152,
+        "organizations": 31,
+        "orgCoverage": 0.489,
+        "specialization": 0.593,
+        "foodPrice": 0.775,
+        "toolPrice": 6.179,
+        "woodPrice": 0.7,
+        "prices": {
+          "food": 0.775,
+          "wood": 0.7,
+          "stone": 1.165,
+          "ore": 2.205,
+          "tools": 6.179,
+          "trinkets": 1.198
+        },
+        "resourceDepletion": 0.18,
+        "avgHealth": 95.3,
+        "avgSatiety": 92.8,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 174,
+            "share": 0.7802690582959642
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 14,
+            "share": 0.06278026905829596
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 13,
+            "share": 0.05829596412556054
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 8,
+            "share": 0.03587443946188341
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 6,
+            "share": 0.026905829596412557
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 4,
+            "share": 0.017937219730941704
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.017937219730941704
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.532,
+          "learning": 0.218,
+          "stochastic": 0.25,
+          "llm": 0
+        }
+      },
+      "appliedAt": 220,
+      "duration": 45,
+      "productivityAtEnd": 0.3285,
+      "foodPriceChange": -0.1842,
+      "populationChange": -4
+    },
+    "plague": {
+      "before": {
+        "day": 180,
+        "population": 218,
+        "adults": 209,
+        "children": 9,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 186.2,
+        "trades": 24,
+        "tradeVolume": 4.81,
+        "gini": 0.5403,
+        "meanWealth": 45.34,
+        "medianWealth": 26.27,
+        "top10Share": 0.333,
+        "bottom50Share": 0.107,
+        "organizations": 25,
+        "orgCoverage": 0.349,
+        "specialization": 0.633,
+        "foodPrice": 0.967,
+        "toolPrice": 11.204,
+        "woodPrice": 0.892,
+        "prices": {
+          "food": 0.967,
+          "wood": 0.892,
+          "stone": 1.376,
+          "ore": 2.431,
+          "tools": 11.204,
+          "trinkets": 1.432
+        },
+        "resourceDepletion": 0.136,
+        "avgHealth": 95.2,
+        "avgSatiety": 96.3,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 171,
+            "share": 0.7844036697247706
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 16,
+            "share": 0.07339449541284404
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 13,
+            "share": 0.05963302752293578
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 9,
+            "share": 0.04128440366972477
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.01834862385321101
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 3,
+            "share": 0.013761467889908258
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 2,
+            "share": 0.009174311926605505
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.521,
+          "learning": 0.235,
+          "stochastic": 0.244,
+          "llm": 0
+        }
+      },
+      "afterOneCycle": {
+        "day": 180,
+        "population": 208,
+        "adults": 199,
+        "children": 9,
+        "births": 0,
+        "deaths": 10,
+        "gdp": 186.2,
+        "trades": 24,
+        "tradeVolume": 4.81,
+        "gini": 0.5431,
+        "meanWealth": 45.75,
+        "medianWealth": 24.89,
+        "top10Share": 0.334,
+        "bottom50Share": 0.107,
+        "organizations": 25,
+        "orgCoverage": 0.346,
+        "specialization": 0.626,
+        "foodPrice": 0.967,
+        "toolPrice": 11.204,
+        "woodPrice": 0.892,
+        "prices": {
+          "food": 0.967,
+          "wood": 0.892,
+          "stone": 1.376,
+          "ore": 2.431,
+          "tools": 11.204,
+          "trinkets": 1.432
+        },
+        "resourceDepletion": 0.136,
+        "avgHealth": 84.6,
+        "avgSatiety": 96.1,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 162,
+            "share": 0.7788461538461539
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 15,
+            "share": 0.07211538461538461
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 13,
+            "share": 0.0625
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 9,
+            "share": 0.04326923076923077
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.019230769230769232
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 3,
+            "share": 0.014423076923076924
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 2,
+            "share": 0.009615384615384616
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.523,
+          "learning": 0.233,
+          "stochastic": 0.244,
+          "llm": 0
+        }
+      },
+      "after": {
+        "day": 200,
+        "population": 211,
+        "adults": 208,
+        "children": 3,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 170.92,
+        "trades": 23,
+        "tradeVolume": 7.52,
+        "gini": 0.5381,
+        "meanWealth": 39.73,
+        "medianWealth": 23.87,
+        "top10Share": 0.349,
+        "bottom50Share": 0.12,
+        "organizations": 27,
+        "orgCoverage": 0.403,
+        "specialization": 0.598,
+        "foodPrice": 0.82,
+        "toolPrice": 5.998,
+        "woodPrice": 0.834,
+        "prices": {
+          "food": 0.82,
+          "wood": 0.834,
+          "stone": 1.245,
+          "ore": 2.293,
+          "tools": 5.998,
+          "trinkets": 1.115
+        },
+        "resourceDepletion": 0.141,
+        "avgHealth": 86.6,
+        "avgSatiety": 95.5,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 165,
+            "share": 0.7819905213270142
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 16,
+            "share": 0.07582938388625593
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 15,
+            "share": 0.07109004739336493
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 5,
+            "share": 0.023696682464454975
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 4,
+            "share": 0.018957345971563982
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 3,
+            "share": 0.014218009478672985
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 3,
+            "share": 0.014218009478672985
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.518,
+          "learning": 0.252,
+          "stochastic": 0.23,
+          "llm": 0
+        }
+      },
+      "infected": 65,
+      "immediateDeaths": 10,
+      "populationChange": -7,
+      "giniChange": -0.0022
+    },
+    "immigration": {
+      "before": {
+        "day": 160,
+        "population": 209,
+        "adults": 199,
+        "children": 10,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 140.93,
+        "trades": 21,
+        "tradeVolume": 6.93,
+        "gini": 0.544,
+        "meanWealth": 44.21,
+        "medianWealth": 25.5,
+        "top10Share": 0.331,
+        "bottom50Share": 0.104,
+        "organizations": 22,
+        "orgCoverage": 0.306,
+        "specialization": 0.565,
+        "foodPrice": 0.939,
+        "toolPrice": 10.825,
+        "woodPrice": 0.838,
+        "prices": {
+          "food": 0.939,
+          "wood": 0.838,
+          "stone": 1.262,
+          "ore": 2.381,
+          "tools": 10.825,
+          "trinkets": 1.584
+        },
+        "resourceDepletion": 0.132,
+        "avgHealth": 96.2,
+        "avgSatiety": 96.2,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 153,
+            "share": 0.7320574162679426
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 17,
+            "share": 0.08133971291866028
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 13,
+            "share": 0.06220095693779904
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 12,
+            "share": 0.05741626794258373
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 7,
+            "share": 0.03349282296650718
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 5,
+            "share": 0.023923444976076555
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 2,
+            "share": 0.009569377990430622
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.519,
+          "learning": 0.234,
+          "stochastic": 0.247,
+          "llm": 0
+        }
+      },
+      "immediate": {
+        "day": 160,
+        "population": 229,
+        "adults": 219,
+        "children": 10,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 140.93,
+        "trades": 21,
+        "tradeVolume": 6.93,
+        "gini": 0.5289,
+        "meanWealth": 43.31,
+        "medianWealth": 29.33,
+        "top10Share": 0.33,
+        "bottom50Share": 0.124,
+        "organizations": 22,
+        "orgCoverage": 0.279,
+        "specialization": 0.463,
+        "foodPrice": 0.939,
+        "toolPrice": 10.825,
+        "woodPrice": 0.838,
+        "prices": {
+          "food": 0.939,
+          "wood": 0.838,
+          "stone": 1.262,
+          "ore": 2.381,
+          "tools": 10.825,
+          "trinkets": 1.584
+        },
+        "resourceDepletion": 0.132,
+        "avgHealth": 95.6,
+        "avgSatiety": 93.9,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 153,
+            "share": 0.6681222707423581
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 22,
+            "share": 0.09606986899563319
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 17,
+            "share": 0.07423580786026202
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 13,
+            "share": 0.056768558951965066
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 12,
+            "share": 0.05240174672489083
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 7,
+            "share": 0.03056768558951965
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 5,
+            "share": 0.021834061135371178
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.519,
+          "learning": 0.234,
+          "stochastic": 0.247,
+          "llm": 0
+        }
+      },
+      "after15": {
+        "day": 175,
+        "population": 240,
+        "adults": 229,
+        "children": 11,
+        "births": 0,
+        "deaths": 0,
+        "gdp": 223.68,
+        "trades": 55,
+        "tradeVolume": 21.73,
+        "gini": 0.5232,
+        "meanWealth": 46.55,
+        "medianWealth": 32.04,
+        "top10Share": 0.318,
+        "bottom50Share": 0.124,
+        "organizations": 22,
+        "orgCoverage": 0.283,
+        "specialization": 0.497,
+        "foodPrice": 1.11,
+        "toolPrice": 10.855,
+        "woodPrice": 0.886,
+        "prices": {
+          "food": 1.11,
+          "wood": 0.886,
+          "stone": 1.279,
+          "ore": 2.382,
+          "tools": 10.855,
+          "trinkets": 2.476
+        },
+        "resourceDepletion": 0.141,
+        "avgHealth": 94.9,
+        "avgSatiety": 96,
+        "occupations": [
+          {
+            "id": "forager",
+            "label": "采集者",
+            "color": "#9fce72",
+            "count": 166,
+            "share": 0.6916666666666667
+          },
+          {
+            "id": "artisan",
+            "label": "工匠",
+            "color": "#e2b96d",
+            "count": 25,
+            "share": 0.10416666666666667
+          },
+          {
+            "id": "mixed",
+            "label": "兼业者",
+            "color": "#8b9ba0",
+            "count": 15,
+            "share": 0.0625
+          },
+          {
+            "id": "miner",
+            "label": "采掘者",
+            "color": "#9aa6ad",
+            "count": 14,
+            "share": 0.058333333333333334
+          },
+          {
+            "id": "child",
+            "label": "幼年",
+            "color": "#82b6d9",
+            "count": 11,
+            "share": 0.04583333333333333
+          },
+          {
+            "id": "lumberjack",
+            "label": "伐木者",
+            "color": "#c6925c",
+            "count": 5,
+            "share": 0.020833333333333332
+          },
+          {
+            "id": "wanderer",
+            "label": "游民",
+            "color": "#7e8d96",
+            "count": 4,
+            "share": 0.016666666666666666
+          }
+        ],
+        "behaviorDrivers": {
+          "rule": 0.529,
+          "learning": 0.239,
+          "stochastic": 0.232,
+          "llm": 0
+        }
+      },
+      "created": 20,
+      "populationChange": 20,
+      "giniChange15": -0.0208
+    }
+  },
+  "primaryExport": "/Users/xxlii/Documents/deepseek-harness/default-workspace/results/genesis-experiment-genesis-04-500.json",
+  "methodology": {
+    "ruleDriven": "needs, metabolism, local search, recipes, matching, reproduction conditions, inheritance, organization charters",
+    "learningDriven": "Rescorla-Wagner action values, skill-by-doing, adaptive price beliefs",
+    "llmDriven": "none; no network calls are made by the engine",
+    "noScripting": "No population, price, occupation, organization or inequality target is set. The benchmark captures whatever the seeded rules produce."
+  }
+}

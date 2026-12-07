@@ -1,0 +1,31 @@
+
+> genesis-civilization-sandbox@1.0.0 test
+> node --test tests/*.test.js
+
+✔ order book only matches crossed limit orders at the midpoint (0.52125ms)
+✔ order book leaves non-crossing orders unfilled (0.078291ms)
+✔ price priority and quantity conservation hold (0.230542ms)
+✔ scarce supply produces a higher marginal transaction than abundant supply (0.099541ms)
+✔ Gini is zero for perfect equality (0.492ms)
+✔ Gini approaches one under extreme concentration (0.096083ms)
+✔ Gini handles empty and zero distributions (0.532375ms)
+✔ quantile interpolates (0.085917ms)
+✔ wealth histogram partitions all observations (0.104834ms)
+✔ entropy is zero for one class (0.08875ms)
+✔ RNG is deterministic for a seed and diverges for another seed (0.842291ms)
+✔ hashSeed is stable and integer (0.076292ms)
+✔ RNG helpers stay in bounds and are reproducible (0.262541ms)
+✔ initial world has 100 agents on land and coherent starting state (13.832625ms)
+✔ 160 cycles produce births, voluntary organizations, trade, and price discovery (1162.986958ms)
+✔ same seed and same interventions are reproducible; another seed diverges (1509.996833ms)
+✔ learning updates action value from realised reward (4.993416ms)
+✔ god mode interventions update world and metrics immediately (6.485333ms)
+✔ experiment export contains reproducible world, economy and agent records (294.633208ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3063.481583

@@ -1,0 +1,18 @@
+
+> genesis-civilization-sandbox@1.0.0 smoke
+> node scripts/ui-smoke.js
+
+[smoke] server ready at http://127.0.0.1:4451
+[smoke] boot: canvas and chart mounted, zero runtime errors
+[smoke] realtime loop advanced to cycle 4
+[smoke] map layer switch works
+[smoke] speed switch works
+[smoke] pause freezes the world
+[smoke] manual advance -> cycle 45, population 142
+[smoke] inspector opened for 陶禾 with decision provenance
+[smoke] god-mode resource injection and immigration update the live state
+[smoke] experiment export serialises 145 agents / 46 metric rows
+[smoke] real browser download verified: genesis-04-day-45.json (1277 KB)
+[smoke] deterministic reset works
+[smoke] screenshot saved to /Users/xxlii/Documents/deepseek-harness/default-workspace/results/ui-smoke.png
+[smoke] PASS — no page errors, all interactions verified
