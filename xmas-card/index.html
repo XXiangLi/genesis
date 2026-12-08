@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#030504" />
+  <title>AURORA CARD · 来自远方的圣诞来信</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffc95e' d='M32 4l7.2 20.8L60 32l-20.8 7.2L32 60l-7.2-20.8L4 32l20.8-7.2z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=20261208-10" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="boot" class="boot">
+    <div class="boot-star"></div>
+    <div class="boot-label">AURORA CARD</div>
+    <div class="boot-sub">正在铺开星屑</div>
+  </div>
+
+  <!-- ============================== EDITOR ============================== -->
+  <div id="editor-view" class="view editor-view">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">AURORA <i>CARD</i></span>
+      </div>
+      <div class="topbar-note">
+        <span class="live-dot"></span>
+        LOCAL PROTOTYPE · 本地原型
+      </div>
+    </header>
+
+    <main class="editor-shell">
+      <section class="editor-panel">
+        <div class="panel-head">
+          <p class="eyebrow">A LETTER FROM AFAR</p>
+          <h1>来自远方的<br><em>圣诞来信</em></h1>
+          <p class="panel-intro">把祝福、树色和礼物藏进星屑里。朋友打开链接，贺卡会碎成粒子，慢慢长成一棵只属于你们的树。</p>
+        </div>
+
+        <form id="card-form" class="card-form" autocomplete="off">
+          <div class="field-row two">
+            <label class="field">
+              <span>收件人 <i>TO</i></span>
+              <input id="field-to" name="to" type="text" maxlength="24" placeholder="朋友的名字" value="你" />
+            </label>
+            <label class="field">
+              <span>署名 <i>FROM</i></span>
+              <input id="field-from" name="from" type="text" maxlength="24" placeholder="你的名字" value="一个想你的人" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>祝福语 <i>MESSAGE</i></span>
+            <textarea id="field-message" name="message" rows="4" maxlength="180" placeholder="写下一句只属于你们的话">愿这个冬天的每一颗星，都替我把祝福送到你身边。圣诞快乐。</textarea>
+            <small class="field-count"><span id="message-count">0</span> / 180</small>
+          </label>
+
+          <div class="section-label"><span>树的颜色</span><i>TREE PALETTE</i></div>
+          <div id="presets" class="presets"></div>
+          <div class="theme-grid">
+            <label class="theme-swatch"><span>树冠</span><input id="color-tree" type="color" value="#17c978" /><b id="hex-tree">#17C978</b></label>
+            <label class="theme-swatch"><span>装饰</span><input id="color-accent" type="color" value="#ff3b4e" /><b id="hex-accent">#FF3B4E</b></label>
+            <label class="theme-swatch"><span>金光</span><input id="color-gold" type="color" value="#ffc95e" /><b id="hex-gold">#FFC95E</b></label>
+          </div>
+
+          <div class="section-label"><span>背景音乐</span><i>OPTIONAL</i></div>
+          <div class="upload-row">
+            <label class="upload-btn" for="music-input">
+              <span class="upload-icon">♫</span>
+              <span>导入喜欢的音乐</span>
+            </label>
+            <input id="music-input" type="file" accept="audio/*" hidden />
+            <div id="music-chip" class="file-chip hidden">
+              <span class="file-chip-name" id="music-name"></span>
+              <button type="button" class="icon-btn" id="music-remove" aria-label="移除音乐">×</button>
+            </div>
+          </div>
+          <p class="hint">支持 MP3 / M4A / OGG，建议小于 15MB。请使用你有权使用的音乐；公开分享请优先使用授权或免版权音乐。</p>
+          <label id="music-rights-row" class="rights-check hidden">
+            <input id="music-rights" type="checkbox" />
+            <span>我确认拥有这首音乐的使用权，仅用于私人贺卡</span>
+          </label>
+
+          <div class="section-label">
+            <span>树上的礼物盒</span>
+            <i>1–5 GIFTS</i>
+          </div>
+          <div id="box-list" class="box-list"></div>
+          <button type="button" id="add-box" class="add-box">
+            <span>＋</span> 添加一个礼物盒
+          </button>
+          <p class="hint">每个礼物盒可以放一张图片或一段视频。朋友点击树上的盒子时打开。</p>
+
+          <div class="form-actions">
+            <button type="submit" id="publish-btn" class="primary-btn">
+              <span>生成贺卡</span><span class="btn-arrow">↗</span>
+            </button>
+          </div>
+          <p class="prototype-note">本地原型：贺卡和媒体保存在当前浏览器；接入云端后链接可跨设备打开。</p>
+        </form>
+      </section>
+
+      <section class="preview-panel">
+        <div id="editor-preview" class="preview-canvas-wrap"></div>
+        <div class="preview-overlay">
+          <div class="preview-badge"><i></i> LIVE PREVIEW</div>
+          <div class="preview-hint">你的树 · 你的颜色 · 你的礼物</div>
+        </div>
+        <div class="preview-vignette"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================== VIEWER ============================== -->
+  <div id="card-view" class="view card-view hidden">
+    <div id="card-stage" class="card-stage"></div>
+
+    <div id="card-cover" class="card-cover">
+      <div class="cover-card">
+        <div class="cover-topline">
+          <span>AURORA NOËL</span>
+          <span class="cover-no">MMXXV</span>
+        </div>
+        <div class="cover-star">✦</div>
+        <p class="cover-kicker">A CHRISTMAS CARD FOR</p>
+        <h2 id="cover-to">你</h2>
+        <p id="cover-message" class="cover-message"></p>
+        <div class="cover-bottom">
+          <span class="cover-from">FROM <b id="cover-from">一个想你的人</b></span>
+          <span class="cover-open">点击开启 <i>↗</i></span>
+        </div>
+        <div class="cover-music" id="cover-music">♫ 有一首歌想和你一起听</div>
+      </div>
+      <p class="cover-tip">点击卡片 · 让星屑开始生长</p>
+    </div>
+
+    <div id="viewer-ui" class="viewer-ui">
+      <div class="viewer-top">
+        <div class="viewer-brand"><span>✦</span> AURORA NOËL</div>
+        <div class="viewer-actions">
+          <button id="mute-btn" class="round-btn hidden" type="button" aria-label="静音">♫</button>
+        </div>
+      </div>
+      <div id="message-panel" class="message-panel">
+        <p class="msg-kicker">A LITTLE CHRISTMAS WISH</p>
+        <h3 id="msg-to">TO 你</h3>
+        <p id="msg-body"></p>
+        <div class="msg-sign">— <span id="msg-from">一个想你的人</span></div>
+      </div>
+      <div id="gift-hint" class="gift-hint"><i></i> 点击树上的礼物盒</div>
+    </div>
+
+    <div id="gift-modal" class="modal gift-modal">
+      <div class="modal-backdrop" data-close-gift></div>
+      <canvas id="gift-particle-canvas"></canvas>
+      <div class="gift-dialog">
+        <button class="modal-close" type="button" data-close-gift aria-label="关闭">×</button>
+        <div class="gift-media-wrap">
+          <img id="gift-image" alt="礼物图片" />
+          <video id="gift-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="gift-caption-wrap">
+          <p class="gift-kicker">A GIFT FOR YOU</p>
+          <p id="gift-caption" class="gift-caption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== SHARE ============================== -->
+  <div id="share-modal" class="modal share-modal">
+    <div class="modal-backdrop" data-close-share></div>
+    <div class="share-dialog">
+      <button class="modal-close" type="button" data-close-share aria-label="关闭">×</button>
+      <p class="eyebrow">YOUR CARD IS READY</p>
+      <h3>把这份星屑<br>送给朋友</h3>
+      <p class="share-copy">复制下面的链接。当前为本地原型，链接只在当前浏览器有效；接入云端后可跨设备打开。</p>
+      <div class="share-link-row">
+        <input id="share-link" type="text" readonly />
+        <button id="copy-link" class="primary-btn small" type="button">复制</button>
+      </div>
+      <div class="share-bottom">
+        <div id="qr-box" class="qr-box"></div>
+        <div class="share-actions">
+          <button id="open-card" class="primary-btn" type="button">打开贺卡 <span>↗</span></button>
+          <button id="share-native" class="ghost-btn" type="button">系统分享</button>
+        </div>
+      </div>
+      <p class="share-foot">AURORA CARD · MADE OF STARDUST</p>
+    </div>
+  </div>
+
+  <div id="publish-overlay" class="publish-overlay" aria-live="polite" aria-busy="true">
+    <div class="publish-box">
+      <span class="publish-spinner"></span>
+      <p id="publish-status">正在把星屑装进贺卡…</p>
+      <small>请不要关闭页面</small>
+    </div>
+  </div>
+
+  <div id="publish-error" class="modal publish-error">
+    <div class="modal-backdrop" data-close-publish-error></div>
+    <div class="error-dialog">
+      <button class="modal-close" type="button" data-close-publish-error aria-label="关闭">×</button>
+      <p class="eyebrow">SOMETHING WENT WRONG</p>
+      <h3>贺卡没有生成成功</h3>
+      <p id="publish-error-body" class="publish-error-body"></p>
+      <div class="publish-error-actions">
+        <button id="publish-retry" class="primary-btn" type="button">再试一次</button>
+        <button class="ghost-btn" type="button" data-close-publish-error>先关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="error-screen" class="error-screen hidden">
+    <div class="error-inner">
+      <span class="error-star">✦</span>
+      <h2 id="error-title">这张贺卡还没有同步到云端</h2>
+      <p id="error-body">当前是本地原型。贺卡和媒体只保存在创建它的浏览器里。</p>
+      <a class="primary-btn" href="./">去做一张新的贺卡</a>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js?v=20261208-10"></script>
+</body>
+</html>
