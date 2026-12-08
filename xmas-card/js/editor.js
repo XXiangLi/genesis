@@ -1,6 +1,6 @@
-import { TreeScene } from './scene.js?v=20261208-10';
-import { PRESETS, DEFAULT_THEME, normalizeTheme, applyThemeVars } from './theme.js?v=20261208-10';
-import { createCardId, saveCard } from './store.js?v=20261208-10';
+import { TreeScene } from './scene.js?v=20261208-11';
+import { PRESETS, DEFAULT_THEME, normalizeTheme, applyThemeVars } from './theme.js?v=20261208-11';
+import { createCardId, saveCard } from './store.js?v=20261208-11';
 
 const MAX_BOXES = 5;
 const MAX_IMAGE = 12 * 1024 * 1024;
@@ -192,7 +192,7 @@ export function initEditor() {
       caption.type = 'text';
       caption.maxLength = 80;
       caption.placeholder = '这张礼物卡上写点什么…';
-      caption.value = box.caption;
+      caption.value = typeof box.caption === 'string' ? box.caption : '';
 
       fields.append(fileRow, caption);
 
@@ -238,8 +238,9 @@ export function initEditor() {
     syncBoxPreview();
   }
 
-  function addBox(caption = '') {
+  function addBox(rawCaption = '') {
     if (state.boxes.length >= MAX_BOXES) return;
+    const caption = typeof rawCaption === 'string' ? rawCaption : '';
     state.boxes.push({
       uid: Math.random().toString(36).slice(2, 9),
       file: null,
@@ -318,7 +319,7 @@ export function initEditor() {
       const to = els.to.value.trim() || '你';
       const from = els.from.value.trim() || '一个想你的人';
       const message = els.message.value.trim() || '圣诞快乐。';
-      const boxes = state.boxes.filter(box => box.file || box.caption.trim());
+      const boxes = state.boxes.filter(box => box.file || String(box.caption || '').trim());
       const musicFile = state.musicFile;
       if (musicFile && musicFile.size > MAX_AUDIO) throw new Error('音乐文件超过 15MB，请换一首更小的音乐。');
 
@@ -345,9 +346,9 @@ export function initEditor() {
         if (box.file) {
           const key = `${id}:box:${index}`;
           media.push({ key, blob: box.file, type: box.file.type });
-          card.boxes.push({ key, kind: box.kind, caption: box.caption.trim() });
+          card.boxes.push({ key, kind: box.kind, caption: String(box.caption || '').trim() });
         } else {
-          card.boxes.push({ key: null, kind: 'text', caption: box.caption.trim() });
+          card.boxes.push({ key: null, kind: 'text', caption: String(box.caption || '').trim() });
         }
       });
 
@@ -394,7 +395,7 @@ export function initEditor() {
   els.colorAccent.addEventListener('input', () => setTheme({ ...state.theme, accent: els.colorAccent.value }));
   els.colorGold.addEventListener('input', () => setTheme({ ...state.theme, gold: els.colorGold.value }));
   els.message.addEventListener('input', () => { els.messageCount.textContent = String(els.message.value.length); });
-  els.addBox.addEventListener('click', addBox);
+  els.addBox.addEventListener('click', () => addBox());
   els.musicInput.addEventListener('change', () => {
     const file = els.musicInput.files && els.musicInput.files[0];
     if (!file) return;
