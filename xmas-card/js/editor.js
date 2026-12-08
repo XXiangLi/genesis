@@ -1,6 +1,6 @@
-import { TreeScene } from './scene.js?v=20261208-11';
-import { PRESETS, DEFAULT_THEME, normalizeTheme, applyThemeVars } from './theme.js?v=20261208-11';
-import { createCardId, saveCard } from './store.js?v=20261208-11';
+import { TreeScene } from './scene.js?v=20261208-12';
+import { PRESETS, DEFAULT_THEME, normalizeTheme, applyThemeVars } from './theme.js?v=20261208-12';
+import { createCardId, saveCard } from './store.js?v=20261208-12';
 
 const MAX_BOXES = 5;
 const MAX_IMAGE = 12 * 1024 * 1024;
