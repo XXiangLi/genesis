@@ -4,7 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { normalizeTheme } from './theme.js?v=20261208-19';
+import { normalizeTheme } from './theme.js?v=20261208-23';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -56,6 +56,35 @@ function makePointTexture() {
   v.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = v;
   ctx.fillRect(31, 0, 2, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeMeteorTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 256, 64);
+  const g = ctx.createLinearGradient(0, 32, 256, 32);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(.35, 'rgba(255,255,255,.05)');
+  g.addColorStop(.78, 'rgba(255,255,255,.38)');
+  g.addColorStop(1, 'rgba(255,255,255,1)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(0, 32);
+  ctx.lineTo(256, 24);
+  ctx.lineTo(256, 40);
+  ctx.closePath();
+  ctx.fill();
+  const glow = ctx.createRadialGradient(236, 32, 0, 236, 32, 30);
+  glow.addColorStop(0, 'rgba(255,255,255,.95)');
+  glow.addColorStop(.4, 'rgba(255,244,218,.4)');
+  glow.addColorStop(1, 'rgba(255,244,218,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(180, 0, 76, 64);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -190,6 +219,146 @@ class BurstField {
   }
 }
 
+class MeteorField {
+  constructor(scene, theme, glowTex, meteorTex) {
+    this.scene = scene;
+    this.theme = theme;
+    this.glowTex = glowTex;
+    this.meteorTex = meteorTex;
+    this.items = [];
+    this.timer = 0.8;
+    for (let i = 0; i < 8; i++) {
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(6);
+      const attr = new THREE.BufferAttribute(pos, 3);
+      attr.setUsage(THREE.DynamicDrawUsage);
+      geo.setAttribute('position', attr);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0xffc95e, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
+      });
+      const line = new THREE.Line(geo, mat);
+      line.frustumCulled = false;
+      line.visible = false;
+      this.scene.add(line);
+      const headMat = new THREE.SpriteMaterial({
+        map: glowTex, color: 0xffc95e, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
+      });
+      const head = new THREE.Sprite(headMat);
+      head.scale.set(0.38, 0.38, 1);
+      head.visible = false;
+      this.scene.add(head);
+      const streakMat = new THREE.SpriteMaterial({
+        map: meteorTex, color: 0xffc95e, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
+      });
+      const streak = new THREE.Sprite(streakMat);
+      streak.scale.set(2.4, 0.42, 1);
+      streak.visible = false;
+      this.scene.add(streak);
+      this.items.push({
+        line, head, streak, mat, headMat, streakMat,
+        headPos: new THREE.Vector3(),
+        dir: new THREE.Vector3(),
+        speed: 5, length: 2.5, life: 2, age: 0, active: false
+      });
+    }
+    this.spawn();
+    this.spawn();
+    this.spawn();
+  }
+
+  spawn() {
+    const item = this.items.find(it => !it.active);
+    if (!item) return;
+    const side = Math.random() < .5 ? -1 : 1;
+    const fromTop = Math.random() < .28;
+    const x = fromTop ? rand(-5.5, 5.5) : side * rand(5.8, 10.5);
+    const y = fromTop ? rand(7.4, 9.6) : rand(3.2, 8.2);
+    const z = rand(-9.5, -3.5);
+    const vx = Math.abs(x) > 4 ? Math.sign(x) * rand(1.1, 2.6) : rand(-1.4, 1.4);
+    const vy = -rand(1.7, 3.4);
+    item.dir.set(vx, vy, 0).normalize();
+    item.headPos.set(x, y, z);
+    item.speed = rand(4.2, 6.4);
+    item.length = rand(1.5, 3.1);
+    item.life = rand(1.6, 2.7);
+    item.age = 0;
+    item.active = true;
+    item.line.visible = true;
+    item.head.visible = true;
+    item.streak.visible = true;
+    const roll = Math.random();
+    const color = new THREE.Color(roll < .55 ? this.theme.gold : roll < .84 ? 0xfff4da : this.theme.accent);
+    item.mat.color.copy(color);
+    item.headMat.color.copy(color);
+    item.streakMat.color.copy(color);
+    item.mat.opacity = 0;
+    item.headMat.opacity = 0;
+    item.streakMat.opacity = 0;
+  }
+
+  update(dt, t) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.spawn();
+      if (Math.random() < .35) this.spawn();
+      this.timer = rand(1.5, 3.0);
+    }
+    for (const item of this.items) {
+      if (!item.active) continue;
+      item.age += dt;
+      if (item.age >= item.life) {
+        item.active = false;
+        item.line.visible = false;
+        item.head.visible = false;
+        item.streak.visible = false;
+        item.mat.opacity = 0;
+        item.headMat.opacity = 0;
+        item.streakMat.opacity = 0;
+        continue;
+      }
+      item.headPos.addScaledVector(item.dir, item.speed * dt);
+      const hx = item.headPos.x, hy = item.headPos.y, hz = item.headPos.z;
+      const tx = hx - item.dir.x * item.length;
+      const ty = hy - item.dir.y * item.length;
+      const tz = hz - item.dir.z * item.length;
+      const attr = item.line.geometry.attributes.position;
+      attr.array[0] = hx; attr.array[1] = hy; attr.array[2] = hz;
+      attr.array[3] = tx; attr.array[4] = ty; attr.array[5] = tz;
+      attr.needsUpdate = true;
+      item.head.position.set(hx, hy, hz);
+      item.streak.position.set(hx - item.dir.x * item.length * 0.5, hy - item.dir.y * item.length * 0.5, hz - item.dir.z * item.length * 0.5);
+      item.streak.scale.set(item.length * 1.3, 0.34, 1);
+      item.streakMat.rotation = Math.atan2(item.dir.y, item.dir.x);
+      const fadeIn = smoothstep(0, .16, item.age);
+      const fadeOut = 1 - smoothstep(item.life - .42, item.life, item.age);
+      const a = Math.min(fadeIn, fadeOut);
+      item.mat.opacity = a * .3;
+      item.headMat.opacity = a * .34;
+      item.streakMat.opacity = a * .38;
+      item.head.scale.setScalar(0.28 + a * 0.1);
+    }
+  }
+
+  setTheme(theme) {
+    this.theme = theme;
+  }
+
+  dispose() {
+    for (const item of this.items) {
+      this.scene.remove(item.line);
+      this.scene.remove(item.head);
+      this.scene.remove(item.streak);
+      item.line.geometry.dispose();
+      item.mat.dispose();
+      item.headMat.dispose();
+      item.streakMat.dispose();
+    }
+  }
+}
+
 export class TreeScene {
   constructor(container, options = {}) {
     this.container = container;
@@ -239,6 +408,7 @@ export class TreeScene {
 
     this.glowTex = makeRadialTexture();
     this.pointTex = makePointTexture();
+    this.meteorTex = makeMeteorTexture();
     this.starTex = makeStarTexture();
     this._buildHalos();
     this._buildParticleData();
@@ -246,6 +416,7 @@ export class TreeScene {
     this._buildGifts();
     this._buildComposer();
     this.burst = new BurstField(this.scene);
+    this.meteors = new MeteorField(this.scene, this.theme, this.glowTex, this.meteorTex);
     this._bindPointer();
     this._sized = false;
     this._resize = this._resize.bind(this);
@@ -553,15 +724,18 @@ export class TreeScene {
         varying float vTwinkle;
         void main() {
           vec3 p = position;
-          float drift = sin(uTime * 0.55 + aSeed * 6.283 + p.y * 1.7) * 0.018;
-          p.x += drift;
-          p.z += cos(uTime * 0.47 + aSeed * 7.1 + p.y * 1.2) * 0.014;
-          float tw = 0.76 + 0.24 * sin(uTime * aTwinkle + aPhase);
+          float breathe = 1.0 + 0.007 * sin(uTime * 0.42 + p.y * 0.7);
+          p.xz *= breathe;
+          float wave = sin(uTime * 0.58 + aSeed * 6.283 + p.y * 0.9);
+          p.x += wave * 0.036;
+          p.z += cos(uTime * 0.49 + aSeed * 7.1 + p.y * 1.1) * 0.032;
+          p.y += sin(uTime * 0.37 + aSeed * 8.3 + p.x * 0.6) * 0.022;
+          float tw = 0.68 + 0.32 * sin(uTime * aTwinkle + aPhase);
           vTwinkle = tw;
           vColor = aColor;
           vAlpha = aAlpha * tw;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          float size = aSize * uSizeScale * (0.82 + uOpening * 0.18);
+          float size = aSize * uSizeScale * (0.82 + uOpening * 0.18) * (0.94 + 0.06 * sin(uTime * 1.15 + aSeed * 6.283));
           gl_PointSize = size * uPixelRatio * (86.0 / max(2.0, -mv.z));
           gl_Position = projectionMatrix * mv;
         }
@@ -636,14 +810,21 @@ export class TreeScene {
       const ribbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.55, 0.55), ribbonMat);
       const ribbon2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.025), ribbonMat);
       group.add(ribbon1, ribbon2);
-      const bowMat = new THREE.SpriteMaterial({
-        map: this.starTex, color: gold, transparent: true, opacity: 0.42,
-        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
-      });
-      const bow = new THREE.Sprite(bowMat);
-      bow.scale.set(0.2, 0.2, 1);
-      bow.position.set(0, 0.35, 0);
-      group.add(bow);
+      const radius = (this.radiusAt ? this.radiusAt(slot.y) : 2.0) * slot.out;
+      const px = Math.cos(slot.a) * radius;
+      const pz = Math.sin(slot.a) * radius;
+      const radial = new THREE.Vector3(px, 0, pz).normalize();
+      const loopMat = new THREE.MeshBasicMaterial({ color: gold, transparent: true, opacity: 0.55, depthWrite: false });
+      const loop = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.009, 6, 14), loopMat);
+      loop.position.set(0, 0.31, 0);
+      group.add(loop);
+      const stringMat = new THREE.LineBasicMaterial({ color: gold, transparent: true, opacity: 0.24, depthWrite: false });
+      const stringGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.31, 0),
+        new THREE.Vector3(-radial.x * 0.32, 0.84, -radial.z * 0.32)
+      ]);
+      const string = new THREE.Line(stringGeo, stringMat);
+      group.add(string);
       const glowMat = new THREE.SpriteMaterial({
         map: this.glowTex, color: gold, transparent: true, opacity: 0.03,
         blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
@@ -651,9 +832,7 @@ export class TreeScene {
       const glow = new THREE.Sprite(glowMat);
       glow.scale.set(0.62, 0.62, 1);
       group.add(glow);
-
-      const radius = (this.radiusAt ? this.radiusAt(slot.y) : 2.0) * slot.out;
-      group.position.set(Math.cos(slot.a) * radius, slot.y, Math.sin(slot.a) * radius);
+      group.position.set(px, slot.y, pz);
       group.userData = {
         boxIndex: i,
         baseY: slot.y,
@@ -662,8 +841,9 @@ export class TreeScene {
           { mat: faceMat, base: 0.07 },
           { mat: edgeMat, base: 0.58 },
           { mat: ribbonMat, base: 0.30 },
-          { mat: glowMat, base: 0.03, pulse: true },
-          { mat: bowMat, base: 0.42 }
+          { mat: loopMat, base: 0.55 },
+          { mat: stringMat, base: 0.24 },
+          { mat: glowMat, base: 0.03, pulse: true }
         ]
       };
       group.scale.setScalar(0.001);
@@ -751,6 +931,7 @@ export class TreeScene {
     this.baseGlow.material.color.set(t.gold);
     this.starGlow.material.color.set(t.gold);
     this.starCore.material.color.set(0xfff4d6);
+    if (this.meteors) this.meteors.setTheme(this.theme);
     if (this.giftData.length) this.setGiftBoxes(this.giftData);
   }
 
@@ -877,6 +1058,11 @@ export class TreeScene {
 
     const spin = this.phase === 'card' ? 0.018 : this.phase === 'opening' ? 0.06 : 0.085;
     this.treeGroup.rotation.y += spin * dt;
+    const swayAmt = this.phase === 'tree' ? 1 : this.phase === 'opening' ? 0.45 : 0;
+    this.treeGroup.rotation.x = Math.sin(t * 0.19) * 0.013 * swayAmt;
+    this.treeGroup.rotation.z = Math.cos(t * 0.16) * 0.009 * swayAmt;
+    const breatheScale = 1 + (this.phase === 'tree' ? Math.sin(t * 0.31) * 0.0035 : 0);
+    this.treeGroup.scale.setScalar(breatheScale);
     this.treeGroup.updateMatrixWorld(true);
 
     this.giftReveal += (this.giftTargetReveal - this.giftReveal) * (1 - Math.exp(-2.4 * dt));
@@ -903,6 +1089,7 @@ export class TreeScene {
     this.backHalo.material.rotation = t * 0.008;
     this.finalPass.uniforms.uTime.value = t;
     this.burst.update(dt);
+    this.meteors.update(dt, t);
     this.composer.render();
 
     // 简单自适应：持续掉帧时逐级降低渲染分辨率，优先保证手感
@@ -960,6 +1147,7 @@ export class TreeScene {
     this.renderer.domElement.removeEventListener('pointermove', this._pointerMove);
     this.renderer.domElement.removeEventListener('pointerdown', this._pointerDown);
     this.burst?.dispose();
+    this.meteors?.dispose();
     this.geometry?.dispose();
     this.material?.dispose();
     for (const g of this.giftGroups) {
@@ -976,6 +1164,7 @@ export class TreeScene {
     this.renderer.domElement.remove();
     this.glowTex?.dispose();
     this.pointTex?.dispose();
+    this.meteorTex?.dispose();
     this.starTex?.dispose();
   }
 }
