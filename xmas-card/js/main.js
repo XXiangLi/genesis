@@ -1,6 +1,6 @@
-import { initEditor } from './editor.js?v=20261208-30';
-import { initViewer } from './viewer.js?v=20261208-30';
-import { getCard, getMedia } from './store.js?v=20261208-30';
+import { initEditor } from './editor.js?v=20261208-31';
+import { initViewer } from './viewer.js?v=20261208-31';
+import { getCard, getMedia } from './store.js?v=20261208-31';
 
 const params = new URLSearchParams(location.search);
 const boot = document.getElementById('boot');

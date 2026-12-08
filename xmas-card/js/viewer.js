@@ -1,5 +1,5 @@
-import { TreeScene } from './scene.js?v=20261208-30';
-import { normalizeTheme } from './theme.js?v=20261208-30';
+import { TreeScene } from './scene.js?v=20261208-31';
+import { normalizeTheme } from './theme.js?v=20261208-31';
 
 const $ = id => document.getElementById(id);
 
