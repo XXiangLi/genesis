@@ -4,7 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { normalizeTheme } from './theme.js?v=20261208-16';
+import { normalizeTheme } from './theme.js?v=20261208-19';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -435,6 +435,7 @@ export class TreeScene {
     }
 
     this.N = N;
+    this.radiusAt = radiusAt;
     this.treeHomes = treeHomes;
     this.cardHomes = cardHomes;
     this.roles = roles;
@@ -605,49 +606,65 @@ export class TreeScene {
     this.giftGroups = [];
     this.giftMeshes = [];
     const slots = [
-      { x: -2.2, y: -1.75, z: 1.75 },
-      { x: 2.15, y: -1.05, z: 2.05 },
-      { x: -1.35, y: 0.55, z: 2.0 },
-      { x: 1.45, y: 1.8, z: 1.45 },
-      { x: 0.1, y: 2.95, z: 0.92 }
+      { y: -1.35, a: 1.55, out: 1.035 },
+      { y: -0.35, a: 2.55, out: 1.045 },
+      { y: 0.55, a: 1.35, out: 1.035 },
+      { y: 1.55, a: 0.55, out: 1.03 },
+      { y: 2.55, a: 1.90, out: 1.02 }
     ];
     for (let i = 0; i < this.giftData.length; i++) {
       const slot = slots[i];
       const group = new THREE.Group();
       const isRed = i % 2 === 0;
-      const baseColor = new THREE.Color(isRed ? this.theme.accent : this.theme.gold).multiplyScalar(0.26);
-      const gold = new THREE.Color(this.theme.gold).lerp(new THREE.Color(0xa8742c), 0.36);
-      const baseMat = new THREE.MeshBasicMaterial({ color: baseColor, transparent: true, opacity: 0.86, depthWrite: true });
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.68), baseMat);
+      const accent = new THREE.Color(isRed ? this.theme.accent : this.theme.gold).multiplyScalar(0.34);
+      const gold = new THREE.Color(this.theme.gold).lerp(new THREE.Color(0xd3a35b), 0.34);
+      const faceMat = new THREE.MeshBasicMaterial({
+        color: accent, transparent: true, opacity: 0.07,
+        depthWrite: false, side: THREE.DoubleSide
+      });
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), faceMat);
       group.add(box);
-      const edgeMat = new THREE.LineBasicMaterial({ color: gold, transparent: true, opacity: 0.82 });
+      const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), hitMat);
+      hit.userData.boxIndex = i;
+      group.add(hit);
+      this.giftMeshes.push(hit);
+      const edgeMat = new THREE.LineBasicMaterial({ color: gold, transparent: true, opacity: 0.58, depthWrite: false });
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), edgeMat);
       group.add(edges);
-      const ribbonMat = new THREE.MeshBasicMaterial({ color: gold, transparent: true, opacity: 0.74 });
-      const ribbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.73, 0.73), ribbonMat);
-      const ribbon2 = new THREE.Mesh(new THREE.BoxGeometry(0.73, 0.73, 0.095), ribbonMat);
+      const ribbonMat = new THREE.MeshBasicMaterial({ color: gold, transparent: true, opacity: 0.3, depthWrite: false });
+      const ribbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.55, 0.55), ribbonMat);
+      const ribbon2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.025), ribbonMat);
       group.add(ribbon1, ribbon2);
-      const bowL = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), ribbonMat);
-      bowL.scale.set(1.4, 0.5, 0.55);
-      bowL.position.set(-0.13, 0.38, 0);
-      bowL.rotation.z = 0.55;
-      const bowR = bowL.clone();
-      bowR.position.x = 0.13;
-      bowR.rotation.z = -0.55;
-      group.add(bowL, bowR);
+      const bowMat = new THREE.SpriteMaterial({
+        map: this.starTex, color: gold, transparent: true, opacity: 0.42,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
+      });
+      const bow = new THREE.Sprite(bowMat);
+      bow.scale.set(0.2, 0.2, 1);
+      bow.position.set(0, 0.35, 0);
+      group.add(bow);
       const glowMat = new THREE.SpriteMaterial({
-        map: this.glowTex, color: gold, transparent: true, opacity: 0.11,
+        map: this.glowTex, color: gold, transparent: true, opacity: 0.03,
         blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
       });
       const glow = new THREE.Sprite(glowMat);
-      glow.scale.set(1.02, 1.02, 1);
+      glow.scale.set(0.62, 0.62, 1);
       group.add(glow);
-      group.position.set(slot.x, slot.y, slot.z);
+
+      const radius = (this.radiusAt ? this.radiusAt(slot.y) : 2.0) * slot.out;
+      group.position.set(Math.cos(slot.a) * radius, slot.y, Math.sin(slot.a) * radius);
       group.userData = {
         boxIndex: i,
         baseY: slot.y,
         hidden: false,
-        materials: [baseMat, edgeMat, ribbonMat, glowMat]
+        materials: [
+          { mat: faceMat, base: 0.07 },
+          { mat: edgeMat, base: 0.58 },
+          { mat: ribbonMat, base: 0.30 },
+          { mat: glowMat, base: 0.03, pulse: true },
+          { mat: bowMat, base: 0.42 }
+        ]
       };
       group.scale.setScalar(0.001);
       group.visible = this.isPreview || this.phase === 'tree';
@@ -868,13 +885,16 @@ export class TreeScene {
       const u = g.userData;
       const reveal = this.isPreview ? 1 : this.giftReveal;
       const hover = this.hovered === i ? 1.12 : 1.0;
-      const s = (0.001 + reveal * 0.88) * hover;
+      const s = (0.001 + reveal * 0.78) * hover;
       g.scale.setScalar(s);
-      g.position.y = u.baseY + Math.sin(t * 1.25 + i * 1.7) * 0.065;
+      g.position.y = u.baseY + Math.sin(t * 1.25 + i * 1.7) * 0.04;
       g.rotation.y = Math.sin(t * 0.55 + i) * 0.16;
-      const glowMat = u.materials[3];
-      if (glowMat) glowMat.opacity = reveal * (0.055 + 0.02 * Math.sin(t * 2.0 + i));
-      for (const m of u.materials.slice(0, 3)) if (m) m.opacity = (m === u.materials[0] ? 0.82 : 0.74) * reveal;
+      for (const item of u.materials) {
+        if (!item.mat) continue;
+        let opacity = item.base * reveal;
+        if (item.pulse) opacity *= 0.8 + 0.2 * Math.sin(t * 2.0 + i);
+        item.mat.opacity = opacity;
+      }
       g.visible = reveal > 0.001 && !u.hidden;
     }
 
